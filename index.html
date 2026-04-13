@@ -1,0 +1,2417 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tasty Crousty × Skibiditentation — Sous-vêtements & Maillots de bain Premium</title>
+<meta name="description" content="Deux univers. Une marque. Des sous-vêtements et maillots de bain personnalisés premium. Tasty Crousty & L'île de la Skibiditentation.">
+<script src="https://js.stripe.com/v3/"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JWS6999J3W"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-JWS6999J3W'); // Tasty Crousty Analytics
+</script>
+<!-- Chatbot Tidio -->
+<script src="//code.tidio.co/cutawv7j1xcygckpiohzuvg6emtqatpz.js" async defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Syne:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   DESIGN TOKENS — Dual Universe System
+   TC  = Tasty Crousty  (rouge/orange/jaune)
+   SK  = Skibiditentation (cyan/violet/lime)
+============================================================ */
+:root {
+  /* Backgrounds - Dark gradient mixing TC & SK */
+  --bg:    linear-gradient(135deg, #0a0015 0%, #1a0033 25%, #0d1a2d 50%, #0f2d1a 75%, #150015 100%);
+  --bg-static: #0a0015;
+  --bg1:   #1a0a2e;
+  --bg2:   #16213e;
+  --card:  #1a0f2e;
+  --card2: #2d1b4e;
+  --glass: rgba(255,20,147,.06);
+  --border: rgba(255,20,147,.12);
+  --border2: rgba(0,217,255,.15);
+
+  /* TC palette - TASTY CROUSTY (Rose, Magenta, Orange) */
+  --tc1: #ff1493;   /* Rose magenta vif */
+  --tc2: #ff006e;   /* Magenta chaud */
+  --tc3: #ff8811;   /* Orange vif */
+  --tc4: #ffb800;   /* Or-orange */
+  --tc-glow: rgba(255,20,147,.35);
+
+  /* SK palette - SKIBIDITENTATION (Cyan, Violet, Vert lime) */
+  --sk1: #00d9ff;   /* Cyan turquoise saturé */
+  --sk2: #8b5cf6;   /* Violet vif */
+  --sk3: #ccff00;   /* Vert lime acide */
+  --sk4: #0ff0fc;   /* Cyan glacé */
+  --sk-glow: rgba(0,217,255,.3);
+
+  /* Text */
+  --t1: #ffffff;
+  --t2: #b0b0d9;
+  --t3: #6a6a8f;
+
+  /* Fonts */
+  --fd: 'Bebas Neue', sans-serif;
+  --fh: 'Syne', sans-serif;
+  --fb: 'DM Sans', sans-serif;
+
+  /* Radius */
+  --r8: 8px; --r12: 12px; --r16: 16px; --r24: 24px; --rpill: 999px;
+}
+
+/* ============================================================ LIGHT MODE */
+body.light-mode {
+  /* Backgrounds */
+  --bg:    linear-gradient(135deg, #fff5f8 0%, #f0e6ff 25%, #e8f4ff 50%, #e6fff5 75%, #fff5f8 100%);
+  --bg1:   #fff0f7;
+  --bg2:   #f5e6ff;
+  --card:  #ffffff;
+  --card2: #fff0fc;
+  --glass: rgba(255,20,147,.05);
+  --border: rgba(255,20,147,.12);
+  --border2: rgba(0,153,204,.18);
+
+  /* TC palette - lighter in light mode */
+  --tc1: #e6005c;
+  --tc2: #ff1493;
+  --tc3: #ff7700;
+  --tc-glow: rgba(255,20,147,.2);
+
+  /* SK palette - more saturated in light mode */
+  --sk1: #0099cc;
+  --sk2: #7c3aed;
+  --sk3: #aacc00;
+  --sk-glow: rgba(0,153,204,.2);
+
+  /* Text */
+  --t1: #0a0015;
+  --t2: #5a4a7a;
+  --t3: #8a7aa5;
+}
+
+/* ============================================================ RESET */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  background: var(--bg);
+  background-attachment: fixed;
+  color: var(--t1);
+  font-family: var(--fb);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-thumb { background: linear-gradient(var(--tc1), var(--sk1)); border-radius: 2px; }
+
+/* Grain overlay */
+body::after {
+  content: '';
+  position: fixed; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E");
+  pointer-events: none; z-index: 9997;
+}
+
+/* ============================================================ PAGES */
+.page { display: none; min-height: 100vh; }
+.page.active { display: block; animation: pageIn .4s cubic-bezier(.22,1,.36,1); }
+@keyframes pageIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+
+/* ============================================================ PROMO BAR */
+.promo {
+  background: linear-gradient(90deg, var(--tc1) 0%, var(--tc3) 30%, var(--sk2) 65%, var(--sk1) 100%);
+  background-size: 300% 100%;
+  animation: promoShift 6s ease infinite;
+  padding: .45rem 1rem;
+  text-align: center;
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  position: relative;
+  z-index: 1001;
+  color: #fff;
+  text-shadow: 0 2px 4px rgba(0,0,0,.3);
+}
+@keyframes promoShift { 0%,100%{background-position:0%} 50%{background-position:100%} }
+
+/* ============================================================ NAVBAR */
+nav {
+  position: sticky; top:0; z-index:1000;
+  height: 62px;
+  display: flex; align-items:center; justify-content:space-between;
+  padding: 0 2rem;
+  background: rgba(10,0,21,.92);
+  backdrop-filter: blur(24px) saturate(1.8);
+  border-bottom: 1px solid var(--border);
+  transition: box-shadow .3s;
+}
+nav.scrolled { box-shadow: 0 4px 40px rgba(0,0,0,.7); }
+
+.logo { display:flex; align-items:center; gap:.3rem; cursor:pointer; user-select:none; }
+.logo-tc { font-family:var(--fd); font-size:1.35rem; letter-spacing:2px; color:var(--tc1); line-height:1; }
+.logo-x  { font-size:.9rem; color:var(--t3); font-family:var(--fd); line-height:1; }
+.logo-sk { font-family:var(--fd); font-size:1.35rem; letter-spacing:2px; color:var(--sk1); line-height:1; }
+
+.nav-center { display:flex; gap:2.5rem; list-style:none; position:absolute; left:50%; transform:translateX(-50%); }
+.nav-center a {
+  color: var(--t2); text-decoration:none;
+  font-size: .78rem; font-weight:500; letter-spacing:.8px; text-transform:uppercase;
+  cursor:pointer; transition:color .2s;
+  position: relative; padding-bottom:3px;
+}
+.nav-center a::after {
+  content:''; position:absolute; bottom:0; left:0;
+  width:0; height:1.5px;
+  background: linear-gradient(90deg, var(--tc1), var(--sk1));
+  transition: width .25s;
+}
+.nav-center a:hover, .nav-center a.on { color: var(--t1); }
+.nav-center a.on::after, .nav-center a:hover::after { width:100%; }
+
+.nav-r { display:flex; align-items:center; gap:.7rem; }
+.theme-toggle { background:none; border:none; font-size:1.3rem; cursor:pointer; padding:4px 8px; border-radius:var(--r8); transition:all .3s; color:var(--t1); }
+.theme-toggle:hover { background:var(--card2); transform:scale(1.1); }
+.cart-btn {
+  display: flex; align-items:center; gap:.4rem;
+  background: linear-gradient(135deg, var(--tc1), #d03000);
+  color: #fff; border:none;
+  padding: .48rem 1.1rem;
+  border-radius: var(--rpill);
+  font-family: var(--fb); font-size:.76rem; font-weight:600;
+  cursor:pointer; transition:all .2s; letter-spacing:.2px;
+}
+.cart-btn:hover { transform:scale(1.04); filter:brightness(1.1); }
+.cart-n {
+  background: rgba(255,255,255,.2);
+  border-radius:50%; width:17px; height:17px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:.65rem; font-weight:700;
+}
+.burger { display:none; flex-direction:column; gap:5px; cursor:pointer; padding:4px; }
+.burger span { display:block; width:22px; height:2px; background:var(--t1); border-radius:2px; transition:all .3s; }
+
+/* ============================================================ MOB MENU */
+.mob {
+  position:fixed; top:0; inset-inline:0; bottom:0;
+  background: var(--bg); z-index:2000;
+  display:flex; flex-direction:column;
+  padding: 5.5rem 2.5rem 3rem;
+  gap: 1.8rem;
+  transform: translateX(100%);
+  transition: transform .4s cubic-bezier(.22,1,.36,1);
+}
+.mob.open { transform: translateX(0); }
+.mob-close {
+  position:absolute; top:1rem; right:1.5rem;
+  width:40px; height:40px; border-radius:50%;
+  background:var(--card2); border:1px solid var(--border);
+  color:var(--t1); display:flex; align-items:center; justify-content:center;
+  cursor:pointer; font-size:1rem;
+}
+.mob a { font-family:var(--fh); font-size:1.8rem; font-weight:800; color:var(--t1); cursor:pointer; transition:color .2s; }
+.mob a:hover { color:var(--tc1); }
+
+/* ============================================================ HERO */
+.hero {
+  min-height: calc(100vh - 90px);
+  display: flex; align-items:center; justify-content:center;
+  position:relative; overflow:hidden; padding:4rem 2rem 5rem;
+}
+.hero-bg {
+  position:absolute; inset:0;
+  /* Dual gradient — TC left, SK right */
+  background:
+    radial-gradient(ellipse 55% 60% at 12% 50%, rgba(255,20,147,.14) 0%, transparent 60%),
+    radial-gradient(ellipse 55% 60% at 88% 50%, rgba(0,217,255,.12) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 40% at 50% 90%, rgba(139,92,246,.08) 0%, transparent 55%),
+    radial-gradient(ellipse 30% 30% at 50% 10%, rgba(255,184,0,.05) 0%, transparent 50%);
+  animation: heroBG 12s ease-in-out infinite alternate;
+}
+@keyframes heroBG { 0%{opacity:.8;} 100%{opacity:1;} }
+.hero-grid {
+  position:absolute; inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.022) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.022) 1px, transparent 1px);
+  background-size:52px 52px;
+  mask-image: radial-gradient(ellipse 90% 80% at 50% 50%, black 20%, transparent 100%);
+}
+
+.hero-content { position:relative; z-index:2; text-align:center; max-width:900px; }
+
+.hero-badge {
+  display:inline-flex; align-items:center; gap:.6rem;
+  border:1px solid rgba(255,255,255,.1);
+  background: rgba(255,255,255,.04);
+  backdrop-filter: blur(10px);
+  color:var(--t2); padding:.35rem 1.1rem;
+  border-radius:var(--rpill); font-size:.68rem; font-weight:600;
+  letter-spacing:2px; text-transform:uppercase; margin-bottom:2.5rem;
+}
+.live { width:6px; height:6px; border-radius:50%; background:var(--sk1); animation:livePulse 2s ease-in-out infinite; }
+@keyframes livePulse { 0%,100%{opacity:1;transform:scale(1);} 50%{opacity:.4;transform:scale(.7);} }
+
+/* DUAL TITLE */
+.hero-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+.hero-split {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  width: 100%;
+}
+.hero-brand {
+  font-family: var(--fd);
+  font-size: clamp(3rem, 9vw, 8rem);
+  line-height: .9;
+  letter-spacing: 3px;
+  transition: filter .3s;
+}
+.hero-brand.tc { color: var(--tc1); }
+.hero-brand.sk { color: var(--sk1); }
+.hero-x {
+  font-family: var(--fd);
+  font-size: clamp(2rem, 5vw, 4rem);
+  color: var(--t3);
+  letter-spacing: 2px;
+  flex-shrink: 0;
+}
+.hero-sub-line {
+  font-family: var(--fd);
+  font-size: clamp(1rem, 2.5vw, 1.8rem);
+  letter-spacing: 5px;
+  margin-top: .3rem;
+}
+.hero-sub-line .p1 { color: var(--tc3); }
+.hero-sub-line .p2 { color: var(--t3); }
+.hero-sub-line .p3 { color: var(--sk3); }
+
+.hero-desc {
+  color: var(--t2); font-size:.95rem; line-height:1.8;
+  max-width:500px; margin:.2rem auto 2.5rem;
+}
+
+.hero-ctas { display:flex; gap:.8rem; justify-content:center; flex-wrap:wrap; margin-bottom:3rem; }
+
+.btn-tc {
+  background: linear-gradient(135deg, var(--tc1), var(--tc2));
+  color:#fff; border:none; padding:.88rem 2rem; border-radius:var(--rpill);
+  font-family:var(--fb); font-size:.85rem; font-weight:600; cursor:pointer;
+  transition:all .25s; letter-spacing:.2px;
+  box-shadow: 0 4px 24px var(--tc-glow);
+}
+.btn-tc:hover { transform:translateY(-2px); box-shadow:0 8px 32px var(--tc-glow); filter:brightness(1.1); }
+
+.btn-sk {
+  background: linear-gradient(135deg, var(--sk2), var(--sk4));
+  color:#fff; border:none; padding:.88rem 2rem; border-radius:var(--rpill);
+  font-family:var(--fb); font-size:.85rem; font-weight:600; cursor:pointer;
+  transition:all .25s; letter-spacing:.2px;
+  box-shadow: 0 4px 24px var(--sk-glow);
+}
+.btn-sk:hover { transform:translateY(-2px); box-shadow:0 8px 32px var(--sk-glow); filter:brightness(1.1); }
+
+.btn-ghost {
+  background:transparent; color:var(--t1);
+  border:1px solid var(--border2); padding:.88rem 2rem; border-radius:var(--rpill);
+  font-family:var(--fb); font-size:.85rem; font-weight:600; cursor:pointer;
+  transition:all .25s;
+}
+.btn-ghost:hover { border-color:var(--sk1); color:var(--sk1); transform:translateY(-2px); }
+
+/* TRUST ROW */
+.trust-row {
+  display:flex; gap:2rem; justify-content:center; flex-wrap:wrap;
+}
+.trust-item {
+  display:flex; align-items:center; gap:.45rem;
+  color:var(--t2); font-size:.76rem; font-weight:500;
+}
+.trust-item .ti { font-size:.95rem; }
+
+/* ============================================================ MARQUEE */
+.marquee-wrap {
+  overflow:hidden;
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  background:var(--bg1); padding:.75rem 0;
+}
+.marquee-track {
+  display:flex; white-space:nowrap; gap:0;
+  animation: marquee 28s linear infinite;
+}
+@keyframes marquee { from{transform:translateX(0);} to{transform:translateX(-50%);} }
+.mi {
+  font-family:var(--fd); font-size:1rem; letter-spacing:3px;
+  color:var(--t3); flex-shrink:0; padding:0 2rem;
+}
+.mi .dot-tc { color:var(--tc1); }
+.mi .dot-sk { color:var(--sk1); }
+
+/* ============================================================ COMMON SECTION */
+section { padding:5rem 2rem; }
+.container { max-width:1200px; margin:0 auto; }
+.container-sm { max-width:860px; margin:0 auto; }
+
+.stag {
+  display:inline-flex; align-items:center; gap:.5rem;
+  font-size:.66rem; font-weight:700; letter-spacing:2.5px; text-transform:uppercase;
+  margin-bottom:1rem;
+}
+.stag.tc { color:var(--tc1); }
+.stag.tc::before { content:''; width:20px; height:1.5px; background:var(--tc1); }
+.stag.sk { color:var(--sk1); }
+.stag.sk::before { content:''; width:20px; height:1.5px; background:var(--sk1); }
+.stag.dual { color:var(--t2); }
+.stag.dual::before { content:''; width:20px; height:1.5px; background:linear-gradient(90deg,var(--tc1),var(--sk1)); }
+
+.sec-h {
+  font-family:var(--fh);
+  font-size:clamp(1.8rem,4vw,3rem);
+  font-weight:900; line-height:1.1; margin-bottom:1rem;
+}
+
+/* ============================================================ DUAL UNIVERSE SECTION */
+.dual-grid {
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:1.5rem; margin-top:3rem;
+}
+
+.ucard {
+  border-radius:var(--r24); padding:2.8rem 2.5rem;
+  position:relative; overflow:hidden;
+  border:1px solid var(--border);
+  transition:transform .35s, box-shadow .35s;
+  cursor:default;
+}
+.ucard:hover { transform:translateY(-5px); }
+.ucard::before {
+  content:''; position:absolute;
+  top:-40%; right:-20%; width:280px; height:280px;
+  border-radius:50%; filter:blur(90px); pointer-events:none;
+}
+/* TC card */
+.ucard-tc {
+  background: linear-gradient(145deg,
+    rgba(255,20,147,.11) 0%,
+    rgba(255,184,0,.05) 50%,
+    rgba(255,20,147,.04) 100%);
+}
+.ucard-tc::before { background:rgba(255,20,147,.18); }
+.ucard-tc:hover { box-shadow:0 20px 70px rgba(255,20,147,.18); border-color:rgba(255,20,147,.2); }
+/* SK card */
+.ucard-sk {
+  background: linear-gradient(145deg,
+    rgba(0,217,255,.11) 0%,
+    rgba(139,92,246,.06) 50%,
+    rgba(204,255,0,.03) 100%);
+}
+.ucard-sk::before { background:rgba(0,217,255,.16); }
+.ucard-sk:hover { box-shadow:0 20px 70px rgba(0,217,255,.14); border-color:rgba(0,217,255,.2); }
+
+.ucard-badge {
+  display:inline-block; font-size:.62rem; font-weight:700;
+  letter-spacing:2px; text-transform:uppercase;
+  padding:.22rem .7rem; border-radius:4px; margin-bottom:1.5rem;
+}
+.ucard-tc .ucard-badge { background:rgba(255,20,147,.15); color:var(--tc1); }
+.ucard-sk .ucard-badge { background:rgba(0,217,255,.12); color:var(--sk1); }
+
+.ucard-icon { font-size:2.8rem; margin-bottom:1.2rem; display:block; }
+.ucard-name {
+  font-family:var(--fd); font-size:2rem; letter-spacing:2px; margin-bottom:1rem;
+}
+.ucard-tc .ucard-name { color:var(--tc1); }
+.ucard-sk .ucard-name { color:var(--sk1); }
+.ucard-desc { color:var(--t2); line-height:1.78; font-size:.88rem; }
+
+/* ============================================================ PRODUCT CARDS */
+.pgrid {
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(265px,1fr));
+  gap:1.5rem; margin-top:2.5rem;
+}
+
+.pcard {
+  background:var(--card); border:1px solid var(--border);
+  border-radius:var(--r24); overflow:hidden; cursor:pointer;
+  transition:all .35s cubic-bezier(.22,1,.36,1);
+}
+.pcard:hover {
+  transform:translateY(-8px);
+  border-color:rgba(255,255,255,.13);
+  box-shadow:0 30px 80px rgba(0,0,0,.65);
+}
+
+/* PRODUCT IMAGE */
+.pimg {
+  width:100%; aspect-ratio:3/4;
+  position:relative; overflow:hidden;
+  display:flex; align-items:center; justify-content:center;
+}
+.pimg-bg {
+  position:absolute; inset:0;
+  transition:transform .55s cubic-bezier(.22,1,.36,1);
+}
+.pcard:hover .pimg-bg { transform:scale(1.06); }
+
+/* gradient themes */
+.g-tc1 { background:linear-gradient(145deg,#3d0a1f,#5a1633,#7a1f42,#3d0a1f); }
+.g-tc2 { background:linear-gradient(145deg,#4a1a0f,#6b2e1a,#8a3d25,#4a1a0f); }
+.g-tc3 { background:linear-gradient(145deg,#4a3a0f,#6b5a1a,#8a7a25,#4a3a0f); }
+.g-sk1 { background:linear-gradient(145deg,#0a2a35,#122d4a,#1a3a5a,#0a2a35); }
+.g-sk2 { background:linear-gradient(145deg,#1a0840,#2d1260,#4a1890,#1a0840); }
+.g-sk3 { background:linear-gradient(145deg,#1a3a05,#2d5a0a,#4a7a15,#1a3a05); }
+.g-dark { background:linear-gradient(145deg,#0a0015,#1a0a33,#2a1a4a,#0a0015); }
+
+.pimg-deco {
+  position:absolute; inset:0;
+  display:flex; align-items:center; justify-content:center;
+  z-index:1;
+}
+.pimg-orb1, .pimg-orb2 {
+  position:absolute; border-radius:50%; filter:blur(40px); pointer-events:none;
+}
+.pimg-orb1 { width:120px; height:120px; top:5%; left:5%; }
+.pimg-orb2 { width:90px; height:90px; bottom:10%; right:5%; }
+
+.g-tc1 .pimg-orb1 { background:rgba(255,20,147,.25); }
+.g-tc1 .pimg-orb2 { background:rgba(255,0,110,.15); }
+.g-tc2 .pimg-orb1 { background:rgba(255,136,17,.2); }
+.g-tc2 .pimg-orb2 { background:rgba(255,184,0,.12); }
+.g-tc3 .pimg-orb1 { background:rgba(255,184,0,.2); }
+.g-tc3 .pimg-orb2 { background:rgba(255,136,17,.12); }
+.g-sk1 .pimg-orb1 { background:rgba(0,217,255,.25); }
+.g-sk1 .pimg-orb2 { background:rgba(15,240,252,.15); }
+.g-sk2 .pimg-orb1 { background:rgba(139,92,246,.25); }
+.g-sk2 .pimg-orb2 { background:rgba(204,255,0,.15); }
+.g-sk3 .pimg-orb1 { background:rgba(204,255,0,.2); }
+.g-sk3 .pimg-orb2 { background:rgba(0,217,255,.12); }
+.g-dark .pimg-orb1 { background:rgba(255,20,147,.08); }
+.g-dark .pimg-orb2 { background:rgba(255,255,255,.03); }
+
+.pimg-emoji { font-size:3.8rem; position:relative; z-index:2; }
+.pimg-soon {
+  position:absolute; top:.85rem; left:.85rem;
+  background:rgba(255,255,255,.07); backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.1);
+  color:var(--t2); font-size:.6rem; font-weight:700;
+  letter-spacing:1.5px; text-transform:uppercase;
+  padding:.25rem .65rem; border-radius:4px; z-index:3;
+}
+.pimg-univ {
+  position:absolute; bottom:.85rem; right:.85rem;
+  font-size:.62rem; font-weight:700; letter-spacing:1px;
+  padding:.2rem .6rem; border-radius:4px; z-index:3;
+  text-transform:uppercase;
+}
+.pimg-univ.tc { background:rgba(255,20,147,.2); color:var(--tc1); border:1px solid rgba(255,20,147,.3); }
+.pimg-univ.sk { background:rgba(0,217,255,.15); color:var(--sk1); border:1px solid rgba(0,217,255,.25); }
+.pimg-placeholder {
+  position:absolute; bottom:.85rem; left:50%; transform:translateX(-50%);
+  background:rgba(0,0,0,.5); backdrop-filter:blur(8px);
+  border:1px solid var(--border); color:var(--t2);
+  font-size:.62rem; letter-spacing:1px; text-transform:uppercase; font-weight:600;
+  padding:.22rem .8rem; border-radius:var(--rpill); white-space:nowrap; z-index:3;
+}
+
+/* Stars */
+.stars { display:flex; gap:.12rem; align-items:center; margin-bottom:.4rem; }
+.s-f { color:var(--tc3); font-size:.7rem; }
+.s-e { color:var(--t3); font-size:.7rem; }
+.s-count { color:var(--t3); font-size:.68rem; margin-left:.25rem; }
+
+.pinfo { padding:1.1rem 1.2rem 1.3rem; }
+.pcat {
+  font-size:.62rem; font-weight:700; letter-spacing:1.5px;
+  text-transform:uppercase; margin-bottom:.3rem;
+}
+.pcat.tc { color:var(--tc1); }
+.pcat.sk { color:var(--sk1); }
+.pname {
+  font-family:var(--fh); font-size:.93rem; font-weight:700;
+  margin-bottom:.45rem; line-height:1.25;
+}
+.pfoot {
+  display:flex; align-items:center; justify-content:space-between;
+  margin-top:.8rem; padding-top:.8rem; border-top:1px solid var(--border);
+}
+.pprice { font-family:var(--fh); font-size:1.12rem; font-weight:700; color:var(--tc1); }
+.pcta {
+  background:var(--card2); color:var(--t1);
+  border:1px solid var(--border2);
+  padding:.4rem .9rem; border-radius:var(--r8);
+  font-size:.72rem; font-weight:600; cursor:pointer;
+  transition:all .2s; font-family:var(--fb);
+}
+.pcard:hover .pcta { background:var(--tc1); border-color:var(--tc1); color:#fff; }
+
+/* ============================================================ TRUST STRIP */
+.trust-strip {
+  display:grid; grid-template-columns:repeat(4,1fr);
+  border:1px solid var(--border); border-radius:var(--r24);
+  overflow:hidden; background:var(--border); gap:1px;
+  margin-top:4rem;
+}
+.ts-item {
+  background:var(--card); padding:2rem 1.5rem;
+  text-align:center; transition:background .25s;
+}
+.ts-item:hover { background:var(--card2); }
+.ts-icon { font-size:1.8rem; margin-bottom:.7rem; display:block; }
+.ts-label { font-family:var(--fh); font-size:.85rem; font-weight:700; margin-bottom:.3rem; }
+.ts-sub { color:var(--t2); font-size:.73rem; }
+
+/* ============================================================ NEWSLETTER */
+.nl-block {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--r24);
+  padding:4.5rem 3rem; text-align:center;
+  position:relative; overflow:hidden;
+}
+.nl-block::before {
+  content:''; position:absolute; inset:0;
+  background:
+    radial-gradient(ellipse 50% 60% at 0% 50%, rgba(255,20,147,.07) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 60% at 100% 50%, rgba(0,217,255,.06) 0%, transparent 60%);
+}
+.nl-block > * { position:relative; z-index:1; }
+.nl-title {
+  font-family:var(--fd); font-size:clamp(2.2rem,6vw,4.5rem);
+  letter-spacing:4px; line-height:.9; margin-bottom:1.2rem;
+}
+.nl-t1 { display:block; color:var(--tc1); }
+.nl-t2 { display:block; color:var(--sk1); }
+.nl-desc { color:var(--t2); font-size:.92rem; max-width:480px; margin:0 auto 2.2rem; line-height:1.7; }
+.nl-form { display:flex; gap:.6rem; max-width:430px; margin:0 auto; }
+.nl-inp {
+  flex:1; background:rgba(255,255,255,.05);
+  border:1px solid var(--border2); color:var(--t1);
+  padding:.82rem 1.1rem; border-radius:var(--rpill);
+  font-family:var(--fb); font-size:.86rem; outline:none;
+  transition:border-color .2s;
+}
+.nl-inp::placeholder { color:var(--t2); }
+.nl-inp:focus { border-color:var(--sk1); }
+.nl-sub {
+  background:linear-gradient(135deg,var(--sk1),var(--g2));
+  color:#000; border:none; padding:.82rem 1.5rem; border-radius:var(--rpill);
+  font-family:var(--fb); font-size:.82rem; font-weight:700;
+  cursor:pointer; white-space:nowrap; transition:all .2s;
+}
+.nl-sub:hover { filter:brightness(1.1); transform:scale(1.03); }
+
+/* ============================================================ PRESS */
+.press {
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  padding:2.5rem 2rem; text-align:center;
+  background:var(--bg1);
+}
+.press-h { font-size:.67rem; font-weight:700; letter-spacing:3px; color:var(--t3); text-transform:uppercase; margin-bottom:1.8rem; }
+.press-logos { display:flex; gap:3rem; justify-content:center; flex-wrap:wrap; }
+.press-logo { font-family:var(--fh); font-size:1.1rem; font-weight:900; letter-spacing:2px; text-transform:uppercase; color:var(--t3); opacity:.25; }
+
+/* ============================================================ STATS */
+.stats {
+  display:flex; justify-content:center; gap:5rem;
+  padding:4rem 2rem; flex-wrap:wrap;
+  border-top:1px solid var(--border);
+}
+.stat { text-align:center; }
+.stat-n { font-family:var(--fd); font-size:3rem; letter-spacing:2px; display:block; line-height:1; margin-bottom:.3rem; }
+.stat-l { font-size:.68rem; color:var(--t2); letter-spacing:1.5px; text-transform:uppercase; }
+
+/* ============================================================ FOOTER */
+footer {
+  background:var(--bg1);
+  border-top:1px solid var(--border);
+  padding:4rem 2rem 2rem;
+}
+.foot-grid {
+  display:grid; grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:3rem; max-width:1200px; margin:0 auto;
+  padding-bottom:3rem; border-bottom:1px solid var(--border);
+}
+.foot-brand p { color:var(--t2); font-size:.82rem; line-height:1.7; margin-top:1rem; max-width:230px; }
+.foot-col h4 {
+  font-family:var(--fh); font-size:.75rem; font-weight:700;
+  letter-spacing:2px; text-transform:uppercase; margin-bottom:1.2rem; color:var(--t1);
+}
+.foot-col ul { list-style:none; display:flex; flex-direction:column; gap:.55rem; }
+.foot-col a { color:var(--t2); font-size:.82rem; cursor:pointer; transition:color .2s; text-decoration:none; }
+.foot-col a:hover { color:var(--sk1); }
+.foot-bottom {
+  display:flex; justify-content:space-between; align-items:center;
+  max-width:1200px; margin:2rem auto 0;
+  font-size:.73rem; color:var(--t3); flex-wrap:wrap; gap:1rem;
+}
+
+/* ============================================================ SHOP */
+.shop-top {
+  padding:6.5rem 2rem 2.5rem;
+  background:linear-gradient(to bottom,rgba(255,20,147,.04) 0%,rgba(0,217,255,.03) 50%,transparent 100%);
+  border-bottom:1px solid var(--border);
+}
+.frow2 { display:flex; gap:.6rem; flex-wrap:wrap; margin:1.5rem 0; }
+.fbtn {
+  background:var(--card); color:var(--t2);
+  border:1px solid var(--border);
+  padding:.42rem 1.1rem; border-radius:var(--rpill);
+  font-size:.73rem; font-weight:600; cursor:pointer;
+  transition:all .2s; font-family:var(--fb);
+}
+.fbtn:hover,.fbtn.on { background:var(--tc1); color:#fff; border-color:var(--tc1); }
+.fbtn.sk-f.on { background:var(--sk1); border-color:var(--sk1); color:#000; }
+
+.sort-bar {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:.8rem 0; border-bottom:1px solid var(--border);
+  margin-bottom:2rem; flex-wrap:wrap; gap:.8rem;
+}
+.sort-count { color:var(--t2); font-size:.8rem; }
+.sort-sel {
+  background:var(--card); border:1px solid var(--border);
+  color:var(--t2); padding:.38rem .8rem;
+  border-radius:var(--r8); font-family:var(--fb); font-size:.76rem; cursor:pointer; outline:none;
+}
+
+/* ============================================================ PRODUCT PAGE */
+.prod-wrap {
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:5rem; max-width:1100px; margin:0 auto;
+  padding:6.5rem 2rem 5rem;
+}
+.pgallery-main {
+  aspect-ratio:3/4; border-radius:var(--r24);
+  border:1px solid var(--border); overflow:hidden;
+  display:flex; align-items:center; justify-content:center;
+  position:relative; margin-bottom:1rem;
+}
+.pgallery-thumbs {
+  display:grid; grid-template-columns:repeat(4,1fr); gap:.6rem;
+}
+.ptb {
+  aspect-ratio:1; border-radius:var(--r12);
+  border:1px solid var(--border); background:var(--card);
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.5rem; cursor:pointer; transition:border-color .2s;
+}
+.ptb.on,.ptb:hover { border-color:var(--sk1); }
+
+.pbread {
+  display:flex; align-items:center; gap:.5rem;
+  font-size:.73rem; color:var(--t2); cursor:pointer; margin-bottom:1.5rem;
+}
+.pbread span:last-child { color:var(--t1); }
+.pcat2 { font-size:.68rem; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; margin-bottom:.4rem; }
+.pcat2.tc { color:var(--tc1); }
+.pcat2.sk { color:var(--sk1); }
+.pname2 { font-family:var(--fh); font-size:1.85rem; font-weight:900; line-height:1.15; margin-bottom:.8rem; }
+.pprice2 { font-family:var(--fh); font-size:1.9rem; font-weight:700; color:var(--tc1); margin-bottom:.3rem; }
+.pvat { color:var(--t2); font-size:.73rem; margin-bottom:2rem; }
+
+.psize-row { display:flex; align-items:center; justify-content:space-between; margin-bottom:.65rem; }
+.psize-lbl { font-size:.76rem; font-weight:600; color:var(--t2); }
+.psize-guide { font-size:.7rem; color:var(--sk1); cursor:pointer; text-decoration:underline; text-underline-offset:3px; }
+
+.szgrid { display:flex; gap:.5rem; flex-wrap:wrap; margin-bottom:2rem; }
+.szbtn {
+  background:var(--card); color:var(--t1);
+  border:1px solid var(--border);
+  width:46px; height:46px; border-radius:var(--r8);
+  font-size:.82rem; font-weight:600; cursor:pointer;
+  transition:all .2s; font-family:var(--fb);
+  display:flex; align-items:center; justify-content:center;
+}
+.szbtn:hover,.szbtn.on { background:var(--tc1); border-color:var(--tc1); color:#fff; }
+
+.add-to-cart {
+  width:100%; padding:1rem;
+  background:linear-gradient(135deg, var(--tc1), #c52f00);
+  color:#fff; border:none; border-radius:var(--r12);
+  font-family:var(--fb); font-size:.95rem; font-weight:600;
+  cursor:pointer; transition:all .28s; letter-spacing:.2px;
+  box-shadow:0 4px 20px var(--tc-glow); margin-bottom:.8rem;
+}
+.add-to-cart:hover { transform:translateY(-2px); box-shadow:0 8px 30px var(--tc-glow); filter:brightness(1.1); }
+
+.wish-btn {
+  width:100%; padding:.88rem;
+  background:transparent; color:var(--t2);
+  border:1px solid var(--border2); border-radius:var(--r12);
+  font-family:var(--fb); font-size:.86rem; font-weight:600;
+  cursor:pointer; transition:all .2s;
+  display:flex; align-items:center; justify-content:center; gap:.4rem;
+  margin-bottom:2rem;
+}
+.wish-btn:hover { border-color:var(--sk2); color:var(--sk2); }
+
+/* Tabs */
+.tab-nav { display:flex; border-bottom:1px solid var(--border); margin-bottom:1.5rem; }
+.tab {
+  padding:.65rem 1.1rem; font-size:.78rem; font-weight:600;
+  cursor:pointer; color:var(--t2);
+  border-bottom:2px solid transparent; margin-bottom:-1px; transition:all .2s;
+}
+.tab.on { color:var(--t1); border-bottom-color:var(--tc1); }
+.tc-tab.on { border-bottom-color:var(--tc1); }
+.tc-tab.sk.on { border-bottom-color:var(--sk1); }
+.tab-pane { display:none; color:var(--t2); font-size:.86rem; line-height:1.8; }
+.tab-pane.on { display:block; }
+.perks { display:flex; flex-direction:column; gap:.65rem; }
+.perk { display:flex; align-items:flex-start; gap:.65rem; font-size:.83rem; color:var(--t2); }
+.perk-i { font-size:.95rem; flex-shrink:0; margin-top:.1rem; }
+
+/* MOBILE STICKY */
+.sticky-mob {
+  display:none; position:fixed; bottom:0; inset-inline:0;
+  background:rgba(7,7,16,.95); backdrop-filter:blur(20px);
+  border-top:1px solid var(--border);
+  padding:.9rem 1.5rem; z-index:900; gap:.8rem; align-items:center;
+}
+
+/* ============================================================ ABOUT */
+.about-hero {
+  padding:7.5rem 2rem 4.5rem;
+  text-align:center; position:relative; overflow:hidden;
+}
+.about-bg {
+  position:absolute; inset:0;
+  background:
+    radial-gradient(ellipse 40% 50% at 15% 50%, rgba(255,20,147,.08) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 50% at 85% 50%, rgba(0,217,255,.07) 0%, transparent 60%);
+}
+.about-grid {
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:4.5rem; align-items:center; margin:4rem 0;
+}
+.about-visual {
+  border-radius:var(--r24); border:1px solid var(--border);
+  aspect-ratio:1; background:var(--card);
+  display:flex; align-items:center; justify-content:center;
+  flex-direction:column; gap:.8rem; position:relative; overflow:hidden;
+}
+.about-visual::before {
+  content:''; position:absolute; inset:0;
+  background:
+    radial-gradient(ellipse at 25% 25%, rgba(255,20,147,.1) 0%, transparent 55%),
+    radial-gradient(ellipse at 75% 75%, rgba(0,217,255,.09) 0%, transparent 55%);
+}
+.about-txt h2 {
+  font-family:var(--fh); font-size:clamp(1.6rem,3.5vw,2.3rem);
+  font-weight:900; margin-bottom:1.3rem; line-height:1.2;
+}
+.about-txt p { color:var(--t2); line-height:1.8; font-size:.9rem; margin-bottom:1rem; }
+.vals { display:grid; grid-template-columns:repeat(3,1fr); gap:1.2rem; margin:4rem 0; }
+.vcard {
+  background:var(--card); border:1px solid var(--border);
+  border-radius:var(--r24); padding:2rem;
+  text-align:center; transition:all .3s;
+}
+.vcard:hover { transform:translateY(-4px); border-color:rgba(255,255,255,.14); }
+.vc-icon { font-size:2rem; margin-bottom:.9rem; }
+.vc-title { font-family:var(--fh); font-size:.95rem; font-weight:700; margin-bottom:.45rem; }
+.vc-desc { color:var(--t2); font-size:.8rem; line-height:1.65; }
+
+/* ============================================================ CONTACT */
+.contact-layout {
+  display:grid; grid-template-columns:1fr 1.4fr;
+  gap:4rem; max-width:960px; margin:0 auto;
+  padding:7.5rem 2rem 5rem;
+}
+.ci-section h1 { font-family:var(--fh); font-size:1.9rem; font-weight:900; margin-bottom:.8rem; line-height:1.2; }
+.ci-section p { color:var(--t2); font-size:.88rem; line-height:1.75; margin-bottom:1.8rem; }
+.cdetails { display:flex; flex-direction:column; gap:.8rem; margin-bottom:1.8rem; }
+.cdetail { display:flex; align-items:center; gap:.65rem; color:var(--t2); font-size:.84rem; }
+.cd-ic { font-size:1.05rem; }
+.socials { display:flex; gap:.55rem; flex-wrap:wrap; }
+.soc {
+  background:var(--card); border:1px solid var(--border);
+  color:var(--t2); padding:.48rem 1rem; border-radius:var(--r8);
+  font-size:.73rem; font-weight:600; cursor:pointer;
+  transition:all .2s; text-decoration:none; display:flex; align-items:center; gap:.35rem;
+}
+.soc:hover { border-color:var(--sk1); color:var(--sk1); }
+
+.cform-box {
+  background:var(--card); border:1px solid var(--border);
+  border-radius:var(--r24); padding:2.5rem;
+}
+.cform-box h3 { font-family:var(--fh); font-size:1rem; font-weight:700; margin-bottom:1.5rem; }
+.fg { display:flex; flex-direction:column; gap:.38rem; margin-bottom:.9rem; }
+.fl { font-size:.7rem; font-weight:600; color:var(--t2); letter-spacing:.5px; text-transform:uppercase; }
+.fi,.ft {
+  background:rgba(255,255,255,.04); border:1px solid var(--border);
+  color:var(--t1); padding:.82rem 1rem; border-radius:var(--r8);
+  font-family:var(--fb); font-size:.86rem; outline:none;
+  transition:border-color .2s; width:100%;
+}
+.fi::placeholder,.ft::placeholder { color:var(--t2); }
+.fi:focus,.ft:focus { border-color:var(--sk1); }
+.ft { min-height:130px; resize:vertical; }
+.frow { display:grid; grid-template-columns:1fr 1fr; gap:.9rem; }
+
+/* ============================================================ CART */
+.cart-page { max-width:860px; margin:0 auto; padding:7.5rem 2rem 5rem; }
+.cart-page h1 { font-family:var(--fh); font-size:1.9rem; font-weight:900; margin-bottom:2rem; }
+.cart-empty {
+  text-align:center; padding:5rem 2rem;
+  background:var(--card); border:1px solid var(--border); border-radius:var(--r24);
+}
+.ce-icon { font-size:3.5rem; margin-bottom:1rem; }
+.ce-h { font-family:var(--fh); font-size:1.2rem; margin-bottom:.5rem; }
+.ce-p { color:var(--t2); font-size:.88rem; margin-bottom:1.5rem; }
+
+.citem {
+  background:var(--card); border:1px solid var(--border);
+  border-radius:var(--r12); padding:1.1rem;
+  display:flex; align-items:center; gap:1.1rem;
+  margin-bottom:.7rem; transition:border-color .2s;
+}
+.citem:hover { border-color:var(--border2); }
+.citem-img {
+  width:65px; height:82px; border-radius:var(--r8);
+  background:var(--card2); flex-shrink:0;
+  display:flex; align-items:center; justify-content:center;
+  font-size:2rem; position:relative; overflow:hidden;
+}
+.citem-info { flex:1; }
+.citem-name { font-weight:700; font-size:.88rem; margin-bottom:.25rem; }
+.citem-size { color:var(--t2); font-size:.73rem; }
+.citem-price { font-family:var(--fh); font-weight:700; color:var(--tc1); }
+.citem-rm { background:none; border:none; color:var(--t3); font-size:1.1rem; cursor:pointer; padding:.3rem; transition:color .2s; }
+.citem-rm:hover { color:var(--tc1); }
+.cart-sum {
+  background:var(--card); border:1px solid var(--border);
+  border-radius:var(--r12); padding:1.5rem; margin-top:1.2rem;
+}
+.cs-r {
+  display:flex; justify-content:space-between; align-items:center;
+  padding:.4rem 0; font-size:.86rem; color:var(--t2);
+}
+.cs-r.total {
+  border-top:1px solid var(--border); margin-top:.5rem; padding-top:1rem;
+  font-family:var(--fh); font-size:1.05rem; font-weight:700; color:var(--t1);
+}
+.cs-r.total span:last-child { color:var(--tc1); }
+
+/* ============================================================ CHECKOUT */
+.checkout-wrap {
+  display:grid; grid-template-columns:1.4fr 1fr;
+  gap:2rem; max-width:980px; margin:0 auto;
+  padding:7.5rem 2rem 5rem;
+}
+.co-box {
+  background:var(--card); border:1px solid var(--border);
+  border-radius:var(--r20); padding:1.8rem; margin-bottom:1.5rem;
+}
+.co-box h3 {
+  font-family:var(--fh); font-size:.95rem; font-weight:700;
+  margin-bottom:1.4rem; display:flex; align-items:center; gap:.5rem;
+}
+.stripe-note {
+  background:rgba(0,217,255,.06); border:1px solid rgba(0,217,255,.18);
+  border-radius:var(--r8); padding:.9rem; font-size:.78rem; color:var(--t2);
+  display:flex; align-items:center; gap:.5rem; margin-top:.9rem;
+}
+.pay-icons { display:flex; gap:.45rem; flex-wrap:wrap; margin-top:.9rem; }
+.pi {
+  background:var(--card2); border:1px solid var(--border);
+  padding:.3rem .75rem; border-radius:4px; font-size:.68rem; font-weight:700; color:var(--t2);
+}
+
+/* Stripe Element */
+#stripe-card-element {
+  background: rgba(255,255,255,.04);
+  border: 1px solid var(--border2);
+  border-radius: var(--r8);
+  padding: .82rem 1rem;
+  transition: border-color .2s;
+}
+#stripe-card-element.StripeElement--focus { border-color: var(--sk1); }
+#stripe-card-element.StripeElement--invalid { border-color: var(--tc1); }
+#card-errors { color: var(--tc1); font-size: .78rem; margin-top: .5rem; min-height: 1.2rem; }
+
+.pay-btn {
+  width:100%; padding:1.05rem;
+  background:linear-gradient(135deg, var(--tc1), var(--tc2));
+  color:#fff; border:none; border-radius:var(--r12);
+  font-family:var(--fb); font-size:.95rem; font-weight:600;
+  cursor:pointer; transition:all .28s; letter-spacing:.2px;
+  box-shadow:0 4px 24px var(--tc-glow);
+  display:flex; align-items:center; justify-content:center; gap:.5rem;
+}
+.pay-btn:hover:not(:disabled) { transform:translateY(-2px); box-shadow:0 8px 32px var(--tc-glow); }
+.pay-btn:disabled { opacity:.6; cursor:not-allowed; }
+
+/* ============================================================ LEGAL */
+.legal-wrap { max-width:740px; margin:0 auto; padding:7.5rem 2rem 5rem; }
+.legal-wrap h1 { font-family:var(--fh); font-size:1.9rem; font-weight:900; margin-bottom:.4rem; }
+.legal-date { color:var(--t2); font-size:.76rem; margin-bottom:3rem; padding-bottom:1.5rem; border-bottom:1px solid var(--border); }
+.legal-wrap h2 { font-family:var(--fh); font-size:1.05rem; font-weight:700; margin:2.5rem 0 .7rem; color:var(--sk1); }
+.legal-wrap p { color:var(--t2); line-height:1.85; margin-bottom:.85rem; font-size:.86rem; }
+.legal-wrap ul { color:var(--t2); padding-left:1.4rem; margin-bottom:.85rem; }
+.legal-wrap li { line-height:1.85; font-size:.86rem; }
+
+/* ============================================================ TOAST */
+.toast {
+  position:fixed; bottom:2rem; right:2rem;
+  background:var(--card2); border:1px solid var(--border2);
+  color:var(--t1); padding:.85rem 1.4rem;
+  border-radius:var(--r12); font-size:.83rem; font-weight:500;
+  z-index:9999; max-width:300px;
+  box-shadow:0 8px 40px rgba(0,0,0,.5);
+  transform:translateY(80px); opacity:0;
+  transition:all .4s cubic-bezier(.34,1.56,.64,1);
+}
+.toast.show { transform:translateY(0); opacity:1; }
+
+/* ============================================================ REVEAL */
+.rv { opacity:0; transform:translateY(20px); transition:opacity .6s cubic-bezier(.22,1,.36,1),transform .6s cubic-bezier(.22,1,.36,1); }
+.rv.in { opacity:1; transform:translateY(0); }
+
+/* ============================================================ WISHLIST & REFERRAL */
+.wish-icon { cursor:pointer; font-size:1.1rem; transition:all .2s; }
+.wish-icon.saved { color:var(--tc1); }
+.referral-btn { background:var(--sk1); color:#000; border:none; padding:.6rem 1.2rem; border-radius:var(--rpill); cursor:pointer; font-weight:600; transition:all .2s; }
+.referral-btn:hover { transform:scale(1.05); box-shadow:0 4px 16px rgba(0,217,255,.3); }
+
+/* Modal */
+.modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,.7); z-index:9998; align-items:center; justify-content:center; }
+.modal.show { display:flex; }
+.modal-content { background:var(--card); border-radius:var(--r16); padding:2rem; max-width:500px; width:90%; position:relative; max-height:85vh; overflow-y:auto; }
+.modal-close { position:absolute; top:1rem; right:1rem; background:none; border:none; font-size:1.4rem; color:var(--t2); cursor:pointer; }
+.modal-close:hover { color:var(--t1); }
+
+/* Reviews */
+.reviews-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:1.5rem; margin-top:2rem; }
+.review-card { background:var(--card); border:1px solid var(--border); border-radius:var(--r12); padding:1.5rem; position:relative; }
+.review-card::before { content:''; position:absolute; inset:0; background:rgba(255,20,147,.04); border-radius:var(--r12); z-index:-1; }
+.review-stars { color:var(--tc3); font-size:.85rem; margin-bottom:.5rem; }
+.review-text { color:var(--t2); font-size:.85rem; line-height:1.6; margin-bottom:1rem; }
+.review-author { font-weight:600; font-size:.8rem; color:var(--t1); }
+.review-date { color:var(--t3); font-size:.72rem; }
+
+/* Configurator */
+.config-section { max-width:800px; margin:2rem auto; }
+.config-grid { display:grid; grid-template-columns:1fr 1fr; gap:2rem; align-items:center; margin-top:2rem; }
+.config-preview { background:linear-gradient(145deg,#1a0a2e,#2d1b4e); border:1px solid var(--border); border-radius:var(--r16); padding:2rem; aspect-ratio:1; display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden; }
+.config-preview::before { content:''; position:absolute; inset:0; background:radial-gradient(circle, var(--config-color, var(--tc1)) 0%, transparent 70%); opacity:.15; }
+.config-item { position:relative; z-index:2; }
+.color-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(60px,1fr)); gap:.8rem; margin-bottom:1.5rem; }
+.color-btn { width:60px; height:60px; border-radius:50%; border:2px solid transparent; cursor:pointer; transition:all .2s; }
+.color-btn:hover, .color-btn.on { border-color:var(--t1); transform:scale(1.1); }
+
+/* Stock Alert */
+.stock-alert-input { display:flex; gap:.5rem; }
+.stock-alert-input input { flex:1; padding:.6rem; background:var(--card2); border:1px solid var(--border); border-radius:var(--r8); color:var(--t1); }
+.stock-alert-input button { padding:.6rem 1.2rem; background:var(--sk1); color:#000; border:none; border-radius:var(--r8); cursor:pointer; font-weight:600; }
+
+/* Counter */
+.buyer-counter { text-align:center; padding:1rem; background:rgba(0,217,255,.08); border:1px solid var(--border); border-radius:var(--r12); margin-bottom:2rem; }
+.counter-num { font-family:var(--fd); font-size:2rem; color:var(--sk1); }
+.counter-text { color:var(--t2); font-size:.85rem; }
+
+/* Email Signup */
+.email-cta { background:rgba(255,20,147,.08); padding:1.5rem; border-radius:var(--r12); margin:2rem 0; text-align:center; }
+.email-cta input { padding:.6rem; background:var(--card); border:1px solid var(--border); border-radius:var(--r8); color:var(--t1); }
+.email-cta button { margin-top:.8rem; padding:.7rem 1.5rem; background:var(--tc1); color:#fff; border:none; border-radius:var(--rpill); cursor:pointer; font-weight:600; }
+
+/* SMS Signup */
+.sms-input { display:flex; gap:.5rem; margin-top:1rem; }
+.sms-input input { flex:1; padding:.6rem; background:var(--card2); border:1px solid var(--border); border-radius:var(--r8); color:var(--t1); }
+.sms-input button { padding:.6rem 1rem; background:var(--sk1); color:#000; border:none; border-radius:var(--r8); cursor:pointer; font-weight:600; }
+
+/* Promo Badge */
+.promo-badge { display:inline-block; background:linear-gradient(135deg,var(--tc1),var(--tc3)); color:#fff; padding:.4rem .8rem; border-radius:var(--rpill); font-size:.7rem; font-weight:700; margin:0 .3rem; }
+
+/* ============================================================ RESPONSIVE */
+@media(max-width:960px){
+  .nav-center { display:none; }
+  .burger { display:flex; }
+  .dual-grid,.prod-wrap,.about-grid,.checkout-wrap,.contact-layout { grid-template-columns:1fr; }
+  .trust-strip { grid-template-columns:repeat(2,1fr); }
+  .foot-grid { grid-template-columns:1fr 1fr; }
+  .vals { grid-template-columns:1fr 1fr; }
+  .sticky-mob { display:flex; }
+  .prod-detail .add-to-cart,.prod-detail .wish-btn { display:none; }
+}
+@media(max-width:600px){
+  .trust-strip { grid-template-columns:1fr 1fr; }
+  .foot-grid { grid-template-columns:1fr; }
+  .vals { grid-template-columns:1fr; }
+  .hero-ctas { flex-direction:column; align-items:center; }
+  .stats { gap:2.5rem; }
+  .frow { grid-template-columns:1fr; }
+  .hero-brand { font-size:clamp(2.5rem,16vw,5rem); }
+  .hero-split { gap:.8rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- BUYER COUNTER -->
+<div class="buyer-counter">
+  <div class="counter-num" id="buyer-count">0</div>
+  <div class="counter-text">✓ Clients satisfaits cette année</div>
+</div>
+
+<!-- PROMO BAR -->
+<div class="promo">🔥 Livraison gratuite dès 60€ <span style="opacity:.5;margin:0 .8rem">·</span> Paiement 100% sécurisé Stripe <span style="opacity:.5;margin:0 .8rem">·</span> 🌴 Collection bientôt disponible</div>
+
+<!-- NAVBAR -->
+<nav id="nav">
+  <div class="logo" onclick="go('home')">
+    <span class="logo-tc">TASTY</span>
+    <span class="logo-x">×</span>
+    <span class="logo-sk">SKIBIDI</span>
+  </div>
+  <ul class="nav-center">
+    <li><a class="nl on" data-p="home" onclick="go('home')">Accueil</a></li>
+    <li><a class="nl" data-p="shop" onclick="go('shop')">Boutique</a></li>
+    <li><a class="nl" data-p="about" onclick="go('about')">À propos</a></li>
+    <li><a class="nl" data-p="contact" onclick="go('contact')">Contact</a></li>
+  </ul>
+  <div class="nav-r">
+    <button class="theme-toggle" id="theme-toggle" title="Basculer mode nuit/jour">🌙</button>
+    <button class="wish-icon" data-pid="0" onclick="viewWishlist()" title="Mes favoris" style="background:none;border:none;cursor:pointer;padding:0 .5rem;font-size:1.2rem;">🤍</button>
+    <button class="referral-btn" onclick="openModal('referral-modal')" title="Partager et gagner" style="padding:.5rem .8rem;font-size:.8rem;">🎉 Partager</button>
+    <button class="cart-btn" onclick="go('cart')">🛒 Panier <span class="cart-n" id="cn">0</span></button>
+    <div class="burger" id="bgr" onclick="mobToggle()"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mob" id="mob">
+  <div class="mob-close" onclick="mobToggle()">✕</div>
+  <a onclick="go('home');mobToggle()">Accueil</a>
+  <a onclick="go('shop');mobToggle()">Boutique</a>
+  <a onclick="go('about');mobToggle()">À propos</a>
+  <a onclick="go('contact');mobToggle()">Contact</a>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- MODALS -->
+<!-- Wishlist Modal -->
+<div id="wishlist-modal" class="modal">
+  <div class="modal-content">
+    <button class="modal-close" onclick="this.closest('.modal').classList.remove('show')">✕</button>
+    <h2 style="font-family:var(--fh);margin-bottom:1.5rem;color:var(--tc1)">❤️ Mes favoris</h2>
+    <div id="wishlist-content"></div>
+  </div>
+</div>
+
+<!-- Referral Modal -->
+<div id="referral-modal" class="modal">
+  <div class="modal-content">
+    <button class="modal-close" onclick="this.closest('.modal').classList.remove('show')">✕</button>
+    <h2 style="font-family:var(--fh);margin-bottom:1rem;color:var(--sk1)">🎉 Gagne -10% avec tes amis!</h2>
+    <p style="color:var(--t2);margin-bottom:1.5rem">Partage ton code unique et gagne -10% quand ils achètent.</p>
+    <div style="background:var(--card2);padding:1rem;border-radius:var(--r8);margin-bottom:1rem;">
+      <div style="font-family:monospace;font-size:1.2rem;color:var(--sk1);margin-bottom:.5rem;">${referralCode}</div>
+      <button onclick="copyReferralCode()" class="referral-btn" style="width:100%;">📋 Copier lien de partage</button>
+    </div>
+    <p style="color:var(--t3);font-size:.8rem;">Quand un ami achète avec ton code, vous recevez -10% tous les deux!</p>
+  </div>
+</div>
+
+<!-- MOBILE STICKY -->
+<div class="sticky-mob" id="sticky-mob" style="display:none">
+  <button class="wish-btn" style="flex:0 0 48px;width:48px;height:48px;padding:0;border-radius:var(--r8);font-size:1.2rem;margin:0" onclick="viewWishlist()">❤️</button>
+  <button class="add-to-cart" style="margin:0;flex:1" onclick="addToCart()">🛒 Ajouter au panier</button>
+</div>
+
+<!-- ==============================================================
+     HOME
+============================================================== -->
+<div id="page-home" class="page active">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+      <div class="hero-badge"><span class="live"></span> Collection bientôt disponible</div>
+
+      <div class="hero-title">
+        <div class="hero-split">
+          <div class="hero-brand tc">TASTY<br>CROUSTY</div>
+          <div class="hero-x">×</div>
+          <div class="hero-brand sk">SKIBIDI<br>TENTATION</div>
+        </div>
+        <div class="hero-sub-line">
+          <span class="p1">SOUS-VÊTEMENTS</span>
+          <span class="p2"> & </span>
+          <span class="p3">MAILLOTS DE BAIN</span>
+        </div>
+      </div>
+
+      <p class="hero-desc">Deux univers créatifs. Une seule marque. Des pièces personnalisées premium pour ceux qui assument leur style jusque dans les détails.</p>
+
+      <div class="hero-ctas">
+        <button class="btn-tc" onclick="go('shop')">🍟 Univers Tasty Crousty</button>
+        <button class="btn-sk" onclick="go('shop')">🌴 Univers Skibiditentation</button>
+        <button class="btn-ghost" onclick="go('about')">Notre histoire →</button>
+      </div>
+
+      <div class="trust-row">
+        <div class="trust-item"><span class="ti">🔒</span> Paiement Stripe sécurisé</div>
+        <div class="trust-item"><span class="ti">🚚</span> Livraison gratuite dès 60€</div>
+        <div class="trust-item"><span class="ti">🔄</span> Retours 30 jours</div>
+        <div class="trust-item"><span class="ti">💎</span> Qualité premium</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MARQUEE -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span class="mi">TASTY CROUSTY <span class="dot-tc">★</span></span>
+      <span class="mi">L'ÎLE DE LA SKIBIDITENTATION <span class="dot-sk">★</span></span>
+      <span class="mi">SOUS-VÊTEMENTS PREMIUM <span class="dot-tc">★</span></span>
+      <span class="mi">CALEÇONS · CULOTTES · MAILLOTS <span class="dot-sk">★</span></span>
+      <span class="mi">DEUX UNIVERS. UNE MARQUE. <span class="dot-tc">★</span></span>
+      <span class="mi">TASTY CROUSTY <span class="dot-sk">★</span></span>
+      <span class="mi">L'ÎLE DE LA SKIBIDITENTATION <span class="dot-tc">★</span></span>
+      <span class="mi">SOUS-VÊTEMENTS PREMIUM <span class="dot-sk">★</span></span>
+      <span class="mi">CALEÇONS · CULOTTES · MAILLOTS <span class="dot-tc">★</span></span>
+      <span class="mi">DEUX UNIVERS. UNE MARQUE. <span class="dot-sk">★</span></span>
+    </div>
+  </div>
+
+  <!-- REVIEWS SECTION -->
+  <section>
+    <div class="container">
+      <div class="stag tc rv">La Parole à Nos Clients</div>
+      <h2 class="sec-h rv">⭐ 4.8/5 — 280+ avis vérifiés</h2>
+      <div class="reviews-grid rv" id="reviews-container"></div>
+      <div style="text-align:center;margin-top:3rem">
+        <button class="btn-tc" onclick="submitReview()">📝 Partage ton avis</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- EMAIL SIGNUP -->
+  <section style="text-align:center">
+    <div class="container-sm">
+      <div class="email-cta rv">
+        <h3 style="font-family:var(--fh);margin-bottom:1rem;color:var(--tc1)">🎁 -5% pour new members</h3>
+        <p style="color:var(--t2);margin-bottom:1.5rem">Reçois la réduc directement + les nouvelles univ en avant-première</p>
+        <button onclick="subscribeEmail()" class="referral-btn" style="background:var(--tc1);color:#fff;padding:.7rem 1.5rem;">Oui, me présente!</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- DUAL UNIVERSE -->
+  <section>
+    <div class="container">
+      <div class="stag dual rv">Nos Deux Univers — À égalité</div>
+      <h2 class="sec-h rv">Deux mondes distincts.<br>Un seul niveau d'excellence.</h2>
+      <div class="dual-grid">
+        <div class="ucard ucard-tc rv">
+          <div class="ucard-badge">Univers 01 — Tasty Crousty</div>
+          <span class="ucard-icon">🍟</span>
+          <div class="ucard-name">TASTY CROUSTY</div>
+          <p class="ucard-desc">L'univers food-pop : des visuels qui donnent faim, des couleurs qui punchent fort. Rouge, orange, jaune — une énergie brute et addictive. Des prints inspirés de la culture fast-food, pop et internet dans tout ce qu'elle a de plus séduisant.</p>
+        </div>
+        <div class="ucard ucard-sk rv">
+          <div class="ucard-badge">Univers 02 — Skibiditentation</div>
+          <span class="ucard-icon">🌴</span>
+          <div class="ucard-name">SKIBIDITENTATION</div>
+          <p class="ucard-desc">L'île interdite d'internet. Cyan, violet, vert électrique — une esthétique tropicale déréglée et magnifique. Des personnages délirants, une vibe décalée et assumée. L'endroit le plus créatif du web, sur ta peau.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS PREVIEW -->
+  <section style="background:var(--bg1);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+    <div class="container">
+      <div class="stag dual rv">Future Collection</div>
+      <h2 class="sec-h rv">Ce qui arrive bientôt.</h2>
+      <p class="rv" style="color:var(--t2);max-width:460px;font-size:.88rem">Les visuels sont en cours de création. Les deux univers seront représentés à parité dans chaque catégorie.</p>
+      <div class="pgrid" id="home-pgrid"></div>
+      <div class="rv" style="text-align:center;margin-top:2.5rem">
+        <button class="btn-ghost" onclick="go('shop')">Voir toute la boutique →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST STRIP -->
+  <section>
+    <div class="container">
+      <div class="trust-strip rv">
+        <div class="ts-item"><span class="ts-icon">🔒</span><div class="ts-label">Paiement Sécurisé</div><div class="ts-sub">Stripe SSL — chiffrement 256 bits</div></div>
+        <div class="ts-item"><span class="ts-icon">🚚</span><div class="ts-label">Livraison Rapide</div><div class="ts-sub">3–7 jours · gratuite dès 60€</div></div>
+        <div class="ts-item"><span class="ts-icon">🔄</span><div class="ts-label">Retours Gratuits</div><div class="ts-sub">30 jours pour changer d'avis</div></div>
+        <div class="ts-item"><span class="ts-icon">💎</span><div class="ts-label">Qualité Premium</div><div class="ts-sub">Matières certifiées et durables</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRESS -->
+  <div class="press">
+    <div class="press-h">Collaborations & Influence — bientôt sur</div>
+    <div class="press-logos">
+      <span class="press-logo">Instagram</span>
+      <span class="press-logo">TikTok</span>
+      <span class="press-logo">YouTube</span>
+      <span class="press-logo">Pinterest</span>
+      <span class="press-logo">Twitter / X</span>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat rv"><span class="stat-n" style="color:var(--tc1)">2</span><span class="stat-l">Univers créatifs</span></div>
+    <div class="stat rv"><span class="stat-n" style="color:var(--sk1)">3</span><span class="stat-l">Catégories produits</span></div>
+    <div class="stat rv"><span class="stat-n" style="color:var(--tc3)">100%</span><span class="stat-l">Personnalisé</span></div>
+    <div class="stat rv"><span class="stat-n" style="color:var(--sk2)">∞</span><span class="stat-l">Énergie internet</span></div>
+  </div>
+
+  <!-- NEWSLETTER -->
+  <section>
+    <div class="container-sm">
+      <div class="nl-block rv">
+        <div class="nl-title">
+          <span class="nl-t1">TASTY CROUSTY</span>
+          <span class="nl-t2">× SKIBIDITENTATION</span>
+        </div>
+        <p class="nl-desc">Sois le/la premier·e prévenu·e quand la collection est disponible. Pas de spam — juste les vraies news des deux univers.</p>
+        <div class="nl-form">
+          <input class="nl-inp" type="email" placeholder="ton@email.com" id="nl-em">
+          <button class="nl-sub" onclick="subNL()">Rejoindre ✦</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="logo" style="cursor:default"><span class="logo-tc">TASTY</span><span class="logo-x">×</span><span class="logo-sk">SKIBIDI</span></div>
+        <p>Deux univers créatifs. Des sous-vêtements et maillots de bain premium personnalisés. Née de l'internet, pour l'internet.</p>
+      </div>
+      <div class="foot-col"><h4>Navigation</h4><ul>
+        <li><a onclick="go('home')">Accueil</a></li>
+        <li><a onclick="go('shop')">Boutique</a></li>
+        <li><a onclick="go('about')">À propos</a></li>
+        <li><a onclick="go('contact')">Contact</a></li>
+      </ul></div>
+      <div class="foot-col"><h4>Compte</h4><ul>
+        <li><a onclick="go('cart')">Mon panier</a></li>
+        <li><a onclick="showToast('Bientôt disponible 🔐')">Connexion</a></li>
+        <li><a onclick="go('contact')">Collab / Presse</a></li>
+      </ul></div>
+      <div class="foot-col"><h4>Légal</h4><ul>
+        <li><a onclick="go('mentions')">Mentions légales</a></li>
+        <li><a onclick="go('privacy')">Confidentialité</a></li>
+        <li><a onclick="go('cgv')">CGV</a></li>
+        <li><a onclick="go('returns')">Remboursements</a></li>
+      </ul></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2025 Tasty Crousty × L'île de la Skibiditentation. Tous droits réservés.</span>
+      <span>Paiement sécurisé par <span style="color:var(--sk1)">Stripe</span></span>
+    </div>
+  </footer>
+</div>
+
+<!-- ==============================================================
+     SHOP
+============================================================== -->
+<div id="page-shop" class="page">
+  <div class="shop-top">
+    <div class="container">
+      <div class="stag dual">Boutique</div>
+      <h1 class="sec-h">La Collection Complète</h1>
+      <p style="color:var(--t2);max-width:440px;font-size:.88rem">Parcourez les deux univers. Filtrez par catégorie ou par univers.</p>
+      <div class="frow2">
+        <button class="fbtn on" onclick="filterShop(this,'all')">Tout voir</button>
+        <button class="fbtn" onclick="filterShop(this,'calecon')">🩲 Caleçons</button>
+        <button class="fbtn" onclick="filterShop(this,'culotte')">Culottes</button>
+        <button class="fbtn" onclick="filterShop(this,'maillot')">🏖️ Maillots de bain</button>
+        <button class="fbtn sk-f" onclick="filterShop(this,'tc','univ')">🍟 Tasty Crousty</button>
+        <button class="fbtn sk-f" onclick="filterShop(this,'sk','univ')">🌴 Skibiditentation</button>
+      </div>
+    </div>
+  </div>
+  <section style="padding-top:2rem">
+    <div class="container">
+      <div class="sort-bar">
+        <span class="sort-count" id="sc">9 produits</span>
+        <select class="sort-sel"><option>Nouveautés</option><option>Prix croissant</option><option>Prix décroissant</option></select>
+      </div>
+      <div class="pgrid" id="shop-pgrid"></div>
+    </div>
+  </section>
+  <footer>
+    <div class="foot-bottom" style="max-width:1200px;margin:0 auto;padding:1.5rem 2rem">
+      <span>© 2025 Tasty Crousty × Skibiditentation</span>
+      <span><a onclick="go('cgv')" style="color:var(--t2);cursor:pointer">CGV</a> · <a onclick="go('privacy')" style="color:var(--t2);cursor:pointer">Confidentialité</a></span>
+    </div>
+  </footer>
+</div>
+
+<!-- ==============================================================
+     PRODUCT
+============================================================== -->
+<div id="page-product" class="page">
+  <div class="prod-wrap">
+    <div class="pgallery">
+      <div class="pgallery-main" id="pgm">
+        <div class="pimg-bg" id="pgm-bg" style="position:absolute;inset:0"></div>
+        <div class="pimg-deco" style="position:relative;z-index:2">
+          <div class="pimg-orb1"></div>
+          <div class="pimg-orb2"></div>
+          <span class="pimg-emoji" id="pgm-em">🍟</span>
+        </div>
+        <div class="pimg-placeholder">Visuel à venir</div>
+      </div>
+      <div class="pgallery-thumbs">
+        <div class="ptb on">🍟</div>
+        <div class="ptb">🔥</div>
+        <div class="ptb">⭐</div>
+        <div class="ptb">💫</div>
+      </div>
+    </div>
+    <div class="prod-detail" id="prod-detail">
+      <div class="pbread" onclick="go('shop')">← <span>Boutique</span> <span style="color:var(--t2)">/</span> <span id="pd-cat">—</span></div>
+      <div class="pcat2" id="pd-univ">—</div>
+      <h1 class="pname2" id="pd-name">—</h1>
+      <div class="stars">
+        <span class="s-f">★</span><span class="s-f">★</span><span class="s-f">★</span><span class="s-f">★</span><span class="s-e">★</span>
+        <span class="s-count">(0 avis — bientôt)</span>
+      </div>
+      <div class="pprice2" id="pd-price">—</div>
+      <div class="pvat">TTC · Livraison calculée à la commande</div>
+
+      <div class="psize-row">
+        <span class="psize-lbl">Sélectionner une taille</span>
+        <span class="psize-guide" onclick="showToast('Guide des tailles bientôt 📏')">Guide des tailles</span>
+      </div>
+      <div class="szgrid">
+        <button class="szbtn" onclick="pickSz(this)">XS</button>
+        <button class="szbtn" onclick="pickSz(this)">S</button>
+        <button class="szbtn on" onclick="pickSz(this)">M</button>
+        <button class="szbtn" onclick="pickSz(this)">L</button>
+        <button class="szbtn" onclick="pickSz(this)">XL</button>
+        <button class="szbtn" onclick="pickSz(this)">XXL</button>
+      </div>
+
+      <!-- CONFIGURATEUR -->
+      <div class="config-section" style="background:rgba(255,20,147,.04);padding:1.5rem;border-radius:var(--r12);margin:1.5rem 0">
+        <h4 style="color:var(--tc1);margin-bottom:1rem;font-size:.9rem">🎨 Personnalise ta couleur</h4>
+        <div class="color-grid">
+          <button class="color-btn on" style="background:#ff1493" onclick="setConfigColor('#ff1493')"></button>
+          <button class="color-btn" style="background:#8b5cf6" onclick="setConfigColor('#8b5cf6')"></button>
+          <button class="color-btn" style="background:#ff8811" onclick="setConfigColor('#ff8811')"></button>
+          <button class="color-btn" style="background:#00d9ff" onclick="setConfigColor('#00d9ff')"></button>
+          <button class="color-btn" style="background:#ccff00" onclick="setConfigColor('#ccff00')"></button>
+          <button class="color-btn" style="background:#1a0f2e" onclick="setConfigColor('#1a0f2e')"></button>
+        </div>
+        <button class="btn-sk" onclick="addConfiguredProduct()" style="width:100%">✨ Ajouter au panier (personnalisé)</button>
+      </div>
+
+      <button class="add-to-cart" onclick="addToCart()">🛒 Ajouter au panier</button>
+      <button class="wish-btn" onclick="toggleWishlist(curProd?.id)">❤️ Ajouter à la wishlist</button>
+      <button class="wish-btn" style="background:var(--sk1);color:#000;margin-top:.5rem" onclick="subscribeStockAlert(curProd?.id)">🔔 Notifier si en stock</button>
+
+      <div class="tab-nav">
+        <div class="tab tc-tab on" onclick="switchTab(this,'desc')">Description</div>
+        <div class="tab tc-tab" onclick="switchTab(this,'sz')">Tailles</div>
+        <div class="tab tc-tab" onclick="switchTab(this,'ship')">Livraison</div>
+      </div>
+      <div class="tab-pane on" id="tp-desc">
+        <p id="tp-desc-txt">Un print exclusif, une qualité premium, une attitude internet. Conçu pour ceux qui assument leur style jusqu'aux détails les plus intimes.</p>
+        <p style="color:var(--tc3);margin-top:.8rem;font-size:.82rem">🎨 Le visuel définitif sera révélé lors du lancement officiel.</p>
+        <div class="perks" style="margin-top:1.2rem">
+          <div class="perk"><span class="perk-i">✓</span> Tissu respirant 95% coton / 5% élasthanne</div>
+          <div class="perk"><span class="perk-i">✓</span> Impression sublimation haute résolution</div>
+          <div class="perk"><span class="perk-i">✓</span> Élastique confort — couture plate</div>
+          <div class="perk"><span class="perk-i">✓</span> Lavable en machine 30°C</div>
+        </div>
+      </div>
+      <div class="tab-pane" id="tp-sz">
+        <p>Notre grille est pensée pour toutes les morphologies. En cas de doute, prenez la taille au-dessus.</p>
+        <div style="margin-top:1rem;background:var(--card2);border-radius:var(--r8);padding:1rem;font-size:.78rem;color:var(--t2)">XS (36–38) · S (38–40) · M (40–42) · L (42–44) · XL (44–46) · XXL (46–48)</div>
+      </div>
+      <div class="tab-pane" id="tp-ship">
+        <div class="perks">
+          <div class="perk"><span class="perk-i">🚚</span> Standard : 3–7 jours ouvrés</div>
+          <div class="perk"><span class="perk-i">✈️</span> Express disponible (frais supplémentaires)</div>
+          <div class="perk"><span class="perk-i">🎁</span> Gratuite dès 60€ d'achat</div>
+          <div class="perk"><span class="perk-i">🔄</span> Retours gratuits sous 30 jours</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <div class="foot-bottom" style="max-width:1200px;margin:0 auto;padding:1.5rem 2rem">
+      <span>© 2025 Tasty Crousty × Skibiditentation</span>
+      <span><a onclick="go('cgv')" style="color:var(--t2);cursor:pointer">CGV</a></span>
+    </div>
+  </footer>
+</div>
+
+<!-- ==============================================================
+     ABOUT
+============================================================== -->
+<div id="page-about" class="page">
+  <div class="about-hero">
+    <div class="about-bg"></div>
+    <div style="position:relative;z-index:1;max-width:680px;margin:0 auto">
+      <div class="stag dual" style="justify-content:center">Notre Histoire</div>
+      <h1 class="sec-h" style="font-size:clamp(2rem,5.5vw,3.8rem)">
+        <span style="color:var(--tc1)">Tasty Crousty</span> &amp; <span style="color:var(--sk1)">Skibiditentation</span><br>
+        <span style="color:var(--t2)">— Deux univers. Un seul niveau.</span>
+      </h1>
+      <p style="color:var(--t2);font-size:.92rem;line-height:1.8;margin-top:1rem">Une marque de sous-vêtements et maillots de bain née de l'internet, pour l'internet. Deux univers distincts, traités à parité, pour une expérience créative complète.</p>
+    </div>
+  </div>
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual">
+        <div style="position:relative;z-index:1;text-align:center">
+          <div style="display:flex;align-items:center;justify-content:center;gap:1.5rem;margin-bottom:1rem">
+            <span style="font-size:3.5rem">🍟</span>
+            <span style="font-family:var(--fd);font-size:2rem;color:var(--t3)">×</span>
+            <span style="font-size:3.5rem">🌴</span>
+          </div>
+          <div style="font-family:var(--fd);font-size:1.2rem;letter-spacing:3px">
+            <span style="color:var(--tc1)">TASTY</span>
+            <span style="color:var(--t3);margin:0 .5rem">×</span>
+            <span style="color:var(--sk1)">SKIBIDI</span>
+          </div>
+        </div>
+      </div>
+      <div class="about-txt rv">
+        <h2>Deux univers. Un seul standard d'excellence.</h2>
+        <p>Tasty Crousty et la Skibiditentation ne sont pas en compétition — ils sont complémentaires. Deux esthétiques radicalement différentes, le même niveau d'attention, de qualité et de créativité pour chacun.</p>
+        <p><strong style="color:var(--tc1)">Tasty Crousty</strong> — rouge, orange, jaune. L'énergie food-pop. Des visuels qui tapent fort, une palette chaude et addictive. L'univers pour ceux qui veulent être vus.</p>
+        <p><strong style="color:var(--sk1)">Skibiditentation</strong> — cyan, violet, vert lime. L'esthétique de l'île interdite. Tropical, déréglé, fascinant. Pour ceux qui vivent dans un autre dimension créative.</p>
+        <p style="color:var(--sk1);font-weight:600">La collection arrive. Les deux univers seront représentés à parité.</p>
+        <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:2rem">
+          <button class="btn-tc" onclick="go('shop')">Voir la boutique</button>
+          <button class="btn-ghost" onclick="go('contact')">Collaborer →</button>
+        </div>
+      </div>
+    </div>
+    <div class="vals">
+      <div class="vcard rv"><div class="vc-icon">🎨</div><div class="vc-title">Créativité Double</div><div class="vc-desc">Deux univers distincts, deux palettes graphiques, deux types de prints — zéro compromis sur aucun des deux.</div></div>
+      <div class="vcard rv"><div class="vc-icon">⚖️</div><div class="vc-title">Parité Totale</div><div class="vc-desc">Chaque catégorie propose autant de produits Tasty Crousty que Skibiditentation. Les deux méritent le même spotlight.</div></div>
+      <div class="vcard rv"><div class="vc-icon">💎</div><div class="vc-title">Un Seul Standard</div><div class="vc-desc">Mêmes matières premium, même qualité d'impression, même attention aux détails — quelle que soit l'esthétique choisie.</div></div>
+    </div>
+
+    <div class="nl-block rv" style="margin-bottom:4rem">
+      <div style="font-family:var(--fd);font-size:2rem;letter-spacing:3px;margin-bottom:1rem;color:var(--sk2)">🤝 COLLABORATIONS & INFLUENCE</div>
+      <p class="nl-desc">Créateurs, influenceurs, artistes — si tu partages l'énergie de l'un ou l'autre univers, on veut te rencontrer. Les deux univers sont ouverts aux collabs.</p>
+      <button class="btn-sk" onclick="go('contact')">Nous contacter →</button>
+    </div>
+  </div>
+  <footer>
+    <div class="foot-bottom" style="max-width:1200px;margin:0 auto;padding:1.5rem 2rem"><span>© 2025 Tasty Crousty × Skibiditentation</span></div>
+  </footer>
+</div>
+
+<!-- ==============================================================
+     CONTACT
+============================================================== -->
+<div id="page-contact" class="page">
+  <div class="contact-layout">
+    <div class="ci-section">
+      <div class="stag dual">Contact</div>
+      <h1>On répond.<br><span style="color:var(--tc1)">Toujours.</span></h1>
+      <p>Question sur un produit, projet de collaboration, idée de print pour l'un ou l'autre univers — on est à l'écoute. Réponse sous 24–48h ouvrées.</p>
+      <div class="cdetails">
+        <div class="cdetail"><span class="cd-ic">📧</span> contact@tastycrousty.com</div>
+        <div class="cdetail"><span class="cd-ic">📍</span> En ligne — entre les deux îles</div>
+        <div class="cdetail"><span class="cd-ic">⏱️</span> Réponse sous 24–48h ouvrées</div>
+      </div>
+      <div style="font-size:.7rem;font-weight:700;color:var(--t2);letter-spacing:1px;text-transform:uppercase;margin-bottom:.8rem">Nos réseaux</div>
+      <div class="socials">
+        <a class="soc" onclick="showToast('Bientôt sur Instagram 📸')">📸 Instagram</a>
+        <a class="soc" onclick="showToast('Bientôt sur TikTok')">🎵 TikTok</a>
+        <a class="soc" onclick="showToast('Bientôt sur Twitter/X')">🐦 Twitter</a>
+        <a class="soc" onclick="showToast('Bientôt sur YouTube')">▶️ YouTube</a>
+      </div>
+
+      <!-- SMS Subscription -->
+      <div style="background:rgba(0,217,255,.08);padding:1.5rem;border-radius:var(--r12);margin-top:2rem">
+        <h4 style="color:var(--sk1);margin-bottom:.5rem">📱 + Stock alerts en SMS</h4>
+        <p style="color:var(--t2);font-size:.87rem;margin-bottom:1rem">Reçois les alertes stock et promotions éclairs par SMS</p>
+        <div class="sms-input">
+          <input type="tel" placeholder="+33612345678" id="sms-input">
+          <button onclick="subscribeSMS()">S'inscrire</button>
+        </div>
+      </div>
+    </div>
+    <div class="cform-box">
+      <h3>Envoie-nous un message</h3>
+      <div class="frow" style="margin-bottom:.9rem">
+        <div class="fg"><label class="fl">Prénom</label><input class="fi" type="text" placeholder="Ton prénom"></div>
+        <div class="fg"><label class="fl">Nom</label><input class="fi" type="text" placeholder="Ton nom"></div>
+      </div>
+      <div class="fg"><label class="fl">Email</label><input class="fi" type="email" placeholder="ton@email.com"></div>
+      <div class="fg"><label class="fl">Sujet</label><input class="fi" type="text" placeholder="Collab / Question / Presse..."></div>
+      <div class="fg"><label class="fl">Message</label><textarea class="ft" placeholder="Dis-nous tout..."></textarea></div>
+      <button class="btn-tc" style="width:100%;border-radius:var(--r8);margin-top:.5rem" onclick="showToast('✅ Message envoyé — réponse sous 48h')">Envoyer 🚀</button>
+    </div>
+  </div>
+  <footer><div class="foot-bottom" style="max-width:1200px;margin:0 auto;padding:1.5rem 2rem"><span>© 2025 Tasty Crousty × Skibiditentation</span></div></footer>
+</div>
+
+<!-- ==============================================================
+     CART
+============================================================== -->
+<div id="page-cart" class="page">
+  <div class="cart-page">
+    <h1>Mon Panier 🛒</h1>
+    <div id="cart-content"></div>
+  </div>
+  <footer><div class="foot-bottom" style="max-width:1200px;margin:0 auto;padding:1.5rem 2rem"><span>© 2025 Tasty Crousty × Skibiditentation</span></div></footer>
+</div>
+
+<!-- ==============================================================
+     CHECKOUT (STRIPE)
+============================================================== -->
+<div id="page-checkout" class="page">
+  <div class="checkout-wrap">
+    <div>
+      <h2 style="font-family:var(--fh);font-size:1.7rem;font-weight:900;margin-bottom:2rem">Commander</h2>
+
+      <div class="co-box">
+        <h3>📦 Informations de livraison</h3>
+        <div class="frow" style="margin-bottom:.9rem">
+          <div class="fg"><label class="fl">Prénom</label><input class="fi" id="co-fname" type="text" placeholder="Prénom"></div>
+          <div class="fg"><label class="fl">Nom</label><input class="fi" id="co-lname" type="text" placeholder="Nom"></div>
+        </div>
+        <div class="fg" style="margin-bottom:.9rem"><label class="fl">Email</label><input class="fi" id="co-email" type="email" placeholder="ton@email.com"></div>
+        <div class="fg" style="margin-bottom:.9rem"><label class="fl">Adresse</label><input class="fi" id="co-addr" type="text" placeholder="Adresse complète"></div>
+        <div class="frow">
+          <div class="fg"><label class="fl">Code postal</label><input class="fi" id="co-zip" type="text" placeholder="75001"></div>
+          <div class="fg"><label class="fl">Ville</label><input class="fi" id="co-city" type="text" placeholder="Paris"></div>
+        </div>
+      </div>
+
+      <div class="co-box">
+        <h3>💳 Paiement sécurisé</h3>
+        <div class="stripe-note">🔒 Paiement 100% sécurisé par Stripe — vos données bancaires ne transitent jamais par nos serveurs.</div>
+        <div style="margin-top:1.2rem">
+          <label class="fl" style="display:block;margin-bottom:.5rem">Numéro de carte</label>
+          <div id="stripe-card-element"></div>
+          <div id="card-errors"></div>
+        </div>
+        <div class="pay-icons" style="margin-top:1rem">
+          <span class="pi">VISA</span>
+          <span class="pi">MC</span>
+          <span class="pi">AMEX</span>
+          <span class="pi">PayPal</span>
+          <span class="pi">Apple Pay</span>
+        </div>
+      </div>
+
+      <button class="pay-btn" id="pay-btn" onclick="submitPayment()">
+        <span id="pay-btn-txt">🔒 Payer</span>
+        <span id="pay-btn-total" style="opacity:.7"></span>
+      </button>
+      <p style="color:var(--t2);font-size:.73rem;text-align:center;margin-top:.8rem">En passant commande vous acceptez nos <a onclick="go('cgv')" style="color:var(--sk1);cursor:pointer">CGV</a></p>
+    </div>
+
+    <div>
+      <div class="co-box" style="position:sticky;top:90px">
+        <h3>🛍️ Récapitulatif</h3>
+        <div id="co-summary"></div>
+        <div style="border-top:1px solid var(--border);padding-top:1rem;margin-top:1rem">
+          <div class="cs-r"><span>Sous-total</span><span id="co-sub">0,00 €</span></div>
+          <div class="cs-r"><span>Livraison</span><span style="color:var(--sk1)">Gratuite</span></div>
+          <div class="cs-r total"><span>Total TTC</span><span id="co-tot">0,00 €</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer><div class="foot-bottom" style="max-width:1200px;margin:0 auto;padding:1.5rem 2rem"><span>© 2025 Tasty Crousty × Skibiditentation</span></div></footer>
+</div>
+
+<!-- LEGAL PAGES -->
+<div id="page-mentions" class="page"><div class="legal-wrap">
+  <h1>Mentions Légales</h1><div class="legal-date">Dernière mise à jour : Janvier 2025</div>
+  <h2>1. Éditeur</h2><p>Le site est édité par <strong>Tasty Crousty SAS</strong>, au capital de [X] €, immatriculée au RCS de [Ville], SIRET [XXXXX]. Email : contact@tastycrousty.com. Directeur de la publication : [Nom].</p>
+  <h2>2. Hébergement</h2><p>Hébergé par [Hébergeur], [Adresse hébergeur].</p>
+  <h2>3. Propriété intellectuelle</h2><p>L'ensemble des éléments du site (textes, images, logos, univers "Tasty Crousty" et "L'île de la Skibiditentation") sont protégés par le droit de la propriété intellectuelle. Toute reproduction sans autorisation est interdite.</p>
+  <h2>4. Responsabilité</h2><p>Tasty Crousty SAS s'efforce de fournir des informations exactes et à jour. La société ne peut garantir l'exhaustivité des informations diffusées.</p>
+  <h2>5. Droit applicable</h2><p>Site soumis au droit français. Tribunaux français compétents en cas de litige.</p>
+  <div style="margin-top:3rem"><button class="btn-ghost" onclick="go('home')">← Retour à l'accueil</button></div>
+</div></div>
+
+<div id="page-privacy" class="page"><div class="legal-wrap">
+  <h1>Politique de Confidentialité</h1><div class="legal-date">Dernière mise à jour : Janvier 2025</div>
+  <h2>1. Données collectées</h2><p>Nous collectons : nom, prénom, email (commande/inscription), adresse postale, données de navigation (cookies, IP), historique de commandes.</p>
+  <h2>2. Finalités</h2><p>Traitement et livraison des commandes, newsletter (avec consentement), amélioration du service.</p>
+  <h2>3. Partage</h2><p>Données jamais vendues. Partagées uniquement avec Stripe (paiement) et transporteurs (livraison).</p>
+  <h2>4. Cookies</h2><p>Cookies fonctionnels obligatoires et cookies analytiques (avec consentement). Gestion des préférences disponible à tout moment.</p>
+  <h2>5. Vos droits (RGPD)</h2><p>Droits d'accès, rectification, effacement, portabilité, opposition. Contact : privacy@tastycrousty.com</p>
+  <h2>6. Conservation</h2><p>Données conservées 3–5 ans selon obligations légales.</p>
+  <div style="margin-top:3rem"><button class="btn-ghost" onclick="go('home')">← Retour à l'accueil</button></div>
+</div></div>
+
+<div id="page-cgv" class="page"><div class="legal-wrap">
+  <h1>Conditions Générales de Vente</h1><div class="legal-date">Dernière mise à jour : Janvier 2025</div>
+  <h2>1. Objet</h2><p>Les présentes CGV régissent les ventes entre Tasty Crousty SAS et tout acheteur sur tastycrousty.com.</p>
+  <h2>2. Produits</h2><p>Sous-vêtements et maillots de bain personnalisés, conformes à la réglementation française. Les visuels présentés sont illustratifs.</p>
+  <h2>3. Prix</h2><p>Prix en euros TTC. Facturation au tarif en vigueur lors de la validation de la commande.</p>
+  <h2>4. Paiement</h2><p>Paiement sécurisé via Stripe. Moyens acceptés : Visa, Mastercard, Amex, PayPal, Apple Pay, Google Pay. Données bancaires chiffrées — jamais stockées sur nos serveurs.</p>
+  <h2>5. Livraison</h2><p>Traitement sous 2–5 jours ouvrés. Livraison France métropolitaine sous 3–7 jours ouvrés. Gratuite dès 60€ d'achat.</p>
+  <h2>6. Rétractation</h2><p>14 jours à compter de la réception, sans justification. Articles non portés, emballage d'origine avec étiquettes.</p>
+  <h2>7. Garanties</h2><p>Garantie légale de conformité (2 ans) et garantie contre les vices cachés.</p>
+  <h2>8. Litiges</h2><p>Droit français applicable. Solution amiable privilégiée.</p>
+  <div style="margin-top:3rem"><button class="btn-ghost" onclick="go('home')">← Retour à l'accueil</button></div>
+</div></div>
+
+<div id="page-returns" class="page"><div class="legal-wrap">
+  <h1>Politique de Remboursement</h1><div class="legal-date">Dernière mise à jour : Janvier 2025</div>
+  <h2>1. Conditions</h2><p><strong>30 jours</strong> pour retourner un article. Articles non portés, non lavés, emballage d'origine avec étiquettes, bon de retour joint.</p>
+  <h2>2. Exceptions</h2><p>Articles de sous-vêtements ou maillots portés, ou dont l'emballage protecteur a été retiré, non remboursables (hygiène), sauf défaut avéré.</p>
+  <h2>3. Procédure</h2><p>(1) Contactez contact@tastycrousty.com avec votre numéro de commande. (2) Recevez votre bon de retour prépayé. (3) Renvoyez l'article. (4) Suivi via lien fourni.</p>
+  <h2>4. Délai</h2><p>Remboursement sous <strong>5–10 jours ouvrés</strong> après réception et inspection, sur le moyen de paiement original.</p>
+  <h2>5. Article défectueux</h2><p>Contactez-nous avec photos. Frais de retour pris en charge. Échange ou remboursement complet.</p>
+  <div style="margin-top:3rem"><button class="btn-ghost" onclick="go('home')">← Retour à l'accueil</button></div>
+</div></div>
+
+<!-- ==============================================================
+     JAVASCRIPT
+============================================================== -->
+<script>
+/* ======================================================
+   DATA
+====================================================== */
+const PRODS = [
+  {id:1, name:'Caleçon Crousty Fire', cat:'calecon', catL:'Caleçon', univ:'tc', univL:'Tasty Crousty', price:29.90, emoji:'🍟', bg:'g-tc1', stars:4},
+  {id:2, name:'Caleçon Crousty Gold', cat:'calecon', catL:'Caleçon', univ:'tc', univL:'Tasty Crousty', price:32.90, emoji:'🌶️', bg:'g-tc2', stars:5},
+  {id:3, name:'Caleçon Skibidi Wave', cat:'calecon', catL:'Caleçon', univ:'sk', univL:'Skibiditentation', price:29.90, emoji:'🌴', bg:'g-sk1', stars:4},
+  {id:4, name:'Caleçon Skibidi Neon', cat:'calecon', catL:'Caleçon', univ:'sk', univL:'Skibiditentation', price:31.90, emoji:'⚡', bg:'g-sk2', stars:5},
+  {id:5, name:'Culotte Crousty Flame', cat:'culotte', catL:'Culotte', univ:'tc', univL:'Tasty Crousty', price:24.90, emoji:'🔥', bg:'g-tc1', stars:5},
+  {id:6, name:'Culotte Crousty Zest', cat:'culotte', catL:'Culotte', univ:'tc', univL:'Tasty Crousty', price:22.90, emoji:'🍋', bg:'g-tc3', stars:4},
+  {id:7, name:'Culotte Skibidi Isle', cat:'culotte', catL:'Culotte', univ:'sk', univL:'Skibiditentation', price:24.90, emoji:'🌺', bg:'g-sk1', stars:4},
+  {id:8, name:'Culotte Skibidi Void', cat:'culotte', catL:'Culotte', univ:'sk', univL:'Skibiditentation', price:26.90, emoji:'🌙', bg:'g-sk2', stars:5},
+  {id:9, name:'Maillot Crousty Beach', cat:'maillot', catL:'Maillot de bain', univ:'tc', univL:'Tasty Crousty', price:49.90, emoji:'🏖️', bg:'g-tc2', stars:5},
+  {id:10,name:'Maillot Crousty Sunset', cat:'maillot', catL:'Maillot de bain', univ:'tc', univL:'Tasty Crousty', price:54.90, emoji:'🌅', bg:'g-tc3', stars:4},
+  {id:11,name:'Maillot Skibidi Lagoon', cat:'maillot', catL:'Maillot de bain', univ:'sk', univL:'Skibiditentation', price:49.90, emoji:'🏄', bg:'g-sk1', stars:5},
+  {id:12,name:'Maillot Skibidi Abyss', cat:'maillot', catL:'Maillot de bain', univ:'sk', univL:'Skibiditentation', price:52.90, emoji:'🌊', bg:'g-sk3', stars:4},
+];
+
+/* ======================================================
+   STATE
+====================================================== */
+let cart = [];
+let curProd = null;
+let selSz = 'M';
+let mobOpen = false;
+let stripe = null;
+let cardEl = null;
+let stripeReady = false;
+let darkMode = true;
+
+// Configuration Backend (à remplacer par ton URL Vercel)
+const BACKEND_URL = 'http://localhost:3001'; // localhost pour dev
+// const BACKEND_URL = 'https://tasty-crousty-backend.vercel.app'; // Production
+
+/* ======================================================
+   THEME MANAGEMENT
+====================================================== */
+function initTheme() {
+  // Get saved preference or use system preference
+  const saved = localStorage.getItem('theme-mode');
+  if (saved) {
+    darkMode = saved === 'dark';
+  } else {
+    // Use system preference if available
+    darkMode = !window.matchMedia('(prefers-color-scheme: light)').matches;
+  }
+  applyTheme();
+}
+
+function applyTheme() {
+  const body = document.body;
+  const toggle = document.getElementById('theme-toggle');
+  
+  if (darkMode) {
+    body.classList.remove('light-mode');
+    toggle.textContent = '☀️';
+    toggle.title = 'Passer en mode jour';
+  } else {
+    body.classList.add('light-mode');
+    toggle.textContent = '🌙';
+    toggle.title = 'Passer en mode nuit';
+  }
+  
+  localStorage.setItem('theme-mode', darkMode ? 'dark' : 'light');
+}
+
+function toggleTheme() {
+  darkMode = !darkMode;
+  applyTheme();
+}
+
+/* ======================================================
+   STRIPE INIT
+====================================================== */
+function initStripe() {
+  try {
+    stripe = Stripe('pk_test_51Ss9cu3nrKeiltDCTs241cnD4YMXRerrSJwQTWB7YQsidpDJ9riW2IvAialdM3FM9jkIGxwHXFoKoT0hABf7m9Ck00IEGWup6P');
+    const elements = stripe.elements({
+      appearance: {
+        theme: 'night',
+        variables: {
+          colorPrimary: '#00d9ff',
+          colorBackground: '#1a0f2e',
+          colorText: '#ffffff',
+          colorDanger: '#ff1493',
+          fontFamily: 'DM Sans, sans-serif',
+          borderRadius: '8px',
+        }
+      }
+    });
+    cardEl = elements.create('card', {
+      style: {
+        base: {
+          color: '#f0f0fa',
+          fontFamily: 'DM Sans, sans-serif',
+          fontSize: '15px',
+          '::placeholder': { color: '#7070a0' }
+        },
+        invalid: { color: '#ff3a00' }
+      }
+    });
+    stripeReady = true;
+  } catch(e) {
+    console.warn('Stripe init error:', e);
+  }
+}
+
+function mountStripe() {
+  if (!stripeReady || !cardEl) return;
+  const el = document.getElementById('stripe-card-element');
+  if (!el || el.children.length > 0) return;
+  cardEl.mount('#stripe-card-element');
+  cardEl.on('change', e => {
+    const disp = document.getElementById('card-errors');
+    if (disp) disp.textContent = e.error ? e.error.message : '';
+  });
+}
+
+/* ======================================================
+   CARD HTML
+====================================================== */
+function cardHTML(p) {
+  const st = Array.from({length:5},(_,i) =>
+    `<span class="${i<p.stars?'s-f':'s-e'}">★</span>`).join('');
+  return `
+  <div class="pcard" onclick="openProd(${p.id})">
+    <div class="pimg">
+      <div class="pimg-bg ${p.bg}"></div>
+      <div class="pimg-deco">
+        <div class="pimg-orb1"></div>
+        <div class="pimg-orb2"></div>
+        <span class="pimg-emoji">${p.emoji}</span>
+      </div>
+      <div class="pimg-soon">Bientôt</div>
+      <div class="pimg-univ ${p.univ}">${p.univL}</div>
+      <div class="pimg-placeholder">Visuel à venir</div>
+    </div>
+    <div class="pinfo">
+      <div class="pcat ${p.univ}">${p.catL}</div>
+      <div class="pname">${p.name}</div>
+      <div class="stars">${st}<span class="s-count">(0)</span></div>
+      <div class="pfoot">
+        <span class="pprice">${p.price.toFixed(2).replace('.',',')} €</span>
+        <button class="pcta" onclick="event.stopPropagation();openProd(${p.id})">Voir →</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ======================================================
+   RENDER
+====================================================== */
+function renderHome() {
+  const el = document.getElementById('home-pgrid');
+  if (!el) return;
+  // 2 TC + 2 SK for balance
+  const tc = PRODS.filter(p=>p.univ==='tc').slice(0,2);
+  const sk = PRODS.filter(p=>p.univ==='sk').slice(0,2);
+  el.innerHTML = [...tc,...sk].map(cardHTML).join('');
+}
+
+function renderShop(filter='all', mode='cat') {
+  const el = document.getElementById('shop-pgrid');
+  if (!el) return;
+  let list;
+  if (filter === 'all') list = PRODS;
+  else if (mode === 'univ') list = PRODS.filter(p=>p.univ===filter);
+  else list = PRODS.filter(p=>p.cat===filter);
+  el.innerHTML = list.map(cardHTML).join('');
+  const sc = document.getElementById('sc');
+  if (sc) sc.textContent = list.length + ' produit' + (list.length>1?'s':'');
+}
+
+/* ======================================================
+   OPEN PRODUCT
+====================================================== */
+function openProd(id) {
+  const p = PRODS.find(x=>x.id===id);
+  if (!p) return;
+  curProd = p;
+  document.getElementById('pd-cat').textContent = p.catL;
+  const univEl = document.getElementById('pd-univ');
+  univEl.textContent = p.univL;
+  univEl.className = 'pcat2 ' + p.univ;
+  document.getElementById('pd-name').textContent = p.name;
+  document.getElementById('pd-price').textContent = p.price.toFixed(2).replace('.',',') + ' €';
+  document.getElementById('pgm-em').textContent = p.emoji;
+  const bgEl = document.getElementById('pgm-bg');
+  bgEl.className = 'pimg-bg ' + p.bg;
+
+  // Update orbs in gallery
+  const orb1 = bgEl.nextElementSibling?.querySelector('.pimg-orb1');
+  const orb2 = bgEl.nextElementSibling?.querySelector('.pimg-orb2');
+
+  // Reset size
+  document.querySelectorAll('.szbtn').forEach((b,i)=>b.classList.toggle('on',i===2));
+  selSz = 'M';
+  // Reset tabs
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+  document.querySelectorAll('.tab-pane').forEach(t=>t.classList.remove('on'));
+  document.querySelectorAll('.tab')[0].classList.add('on');
+  document.getElementById('tp-desc').classList.add('on');
+
+  go('product');
+  document.getElementById('sticky-mob').style.display = 'flex';
+}
+
+/* ======================================================
+   NAVIGATION
+====================================================== */
+function go(page) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const el = document.getElementById('page-'+page);
+  if (el) { el.classList.add('active'); window.scrollTo({top:0,behavior:'smooth'}); }
+
+  document.querySelectorAll('.nl').forEach(a=>a.classList.remove('on'));
+  const al = document.querySelector(`[data-p="${page}"]`);
+  if (al) al.classList.add('on');
+
+  if (page !== 'product') document.getElementById('sticky-mob').style.display = 'none';
+  if (page === 'cart') renderCart();
+  if (page === 'checkout') { renderCheckout(); setTimeout(mountStripe, 200); }
+  if (page === 'shop') renderShop();
+
+  setTimeout(initReveal, 60);
+}
+
+/* ======================================================
+   FILTER
+====================================================== */
+function filterShop(btn, val, mode) {
+  document.querySelectorAll('.fbtn').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  renderShop(val, mode||'cat');
+}
+
+/* ======================================================
+   CART
+====================================================== */
+function addToCart() {
+  if (!curProd) return;
+  cart.push({...curProd, size:selSz, uid:Date.now()});
+  updateCartN();
+  showToast(`✓ ${curProd.name} (taille ${selSz}) ajouté !`);
+}
+
+function removeFromCart(uid) {
+  cart = cart.filter(i=>i.uid!==uid);
+  updateCartN();
+  renderCart();
+}
+
+function updateCartN() {
+  document.getElementById('cn').textContent = cart.length;
+}
+
+function renderCart() {
+  const el = document.getElementById('cart-content');
+  if (!el) return;
+  if (!cart.length) {
+    el.innerHTML = `<div class="cart-empty">
+      <div class="ce-icon">🛒</div>
+      <div class="ce-h">Ton panier est vide</div>
+      <p class="ce-p">Ajoute des produits depuis la boutique.</p>
+      <button class="btn-tc" onclick="go('shop')">Aller à la boutique</button>
+    </div>`;
+    return;
+  }
+  const total = cart.reduce((s,i)=>s+i.price,0);
+  el.innerHTML = cart.map(i=>`
+    <div class="citem">
+      <div class="citem-img">
+        <div class="pimg-bg ${i.bg}" style="position:absolute;inset:0;border-radius:var(--r8)"></div>
+        <span style="position:relative;font-size:2rem">${i.emoji}</span>
+      </div>
+      <div class="citem-info">
+        <div class="citem-name">${i.name}</div>
+        <div class="citem-size">${i.univL} · Taille ${i.size}</div>
+      </div>
+      <div class="citem-price">${i.price.toFixed(2).replace('.',',')} €</div>
+      <button class="citem-rm" onclick="removeFromCart(${i.uid})">✕</button>
+    </div>`).join('') + `
+  <div class="cart-sum">
+    <div class="cs-r"><span>Sous-total (${cart.length} article${cart.length>1?'s':''})</span><span>${total.toFixed(2).replace('.',',')} €</span></div>
+    <div class="cs-r"><span>Livraison</span><span style="color:var(--sk1)">Gratuite</span></div>
+    <div class="cs-r total"><span>Total TTC</span><span>${total.toFixed(2).replace('.',',')} €</span></div>
+  </div>
+  <div style="margin-top:1rem;display:flex;gap:1rem;flex-wrap:wrap">
+    <button class="btn-ghost" onclick="go('shop')" style="flex:1">← Continuer mes achats</button>
+    <button class="btn-tc" onclick="go('checkout')" style="flex:1">Commander →</button>
+  </div>`;
+}
+
+function renderCheckout() {
+  const total = cart.reduce((s,i)=>s+i.price,0);
+  const fmt = v => v.toFixed(2).replace('.',',') + ' €';
+  document.getElementById('co-sub').textContent = fmt(total);
+  document.getElementById('co-tot').textContent = fmt(total);
+  const btn = document.getElementById('pay-btn-total');
+  if (btn) btn.textContent = fmt(total);
+  const sum = document.getElementById('co-summary');
+  if (!sum) return;
+  sum.innerHTML = cart.length
+    ? cart.map(i=>`<div style="display:flex;justify-content:space-between;padding:.45rem 0;border-bottom:1px solid var(--border);font-size:.82rem">
+        <span style="color:var(--t2)">${i.name} <em style="opacity:.6">/ ${i.size}</em></span>
+        <span style="font-weight:600">${i.price.toFixed(2).replace('.',',')} €</span>
+      </div>`).join('')
+    : '<p style="color:var(--t2);font-size:.84rem">Aucun article.</p>';
+}
+
+/* ======================================================
+   STRIPE PAYMENT
+====================================================== */
+async function submitPayment() {
+  const btn = document.getElementById('pay-btn');
+  const errEl = document.getElementById('card-errors');
+
+  // Validation
+  const fname = document.getElementById('co-fname').value.trim();
+  const lname = document.getElementById('co-lname').value.trim();
+  const email = document.getElementById('co-email').value.trim();
+  
+  if (!fname || !email) {
+    showToast('❌ Veuillez remplir tous les champs obligatoires');
+    return;
+  }
+  if (!cart.length) { showToast('❌ Votre panier est vide'); return; }
+  if (!stripeReady || !stripe || !cardEl) {
+    showToast('❌ Stripe non initialisé — vérifiez la connexion');
+    return;
+  }
+
+  btn.disabled = true;
+  document.getElementById('pay-btn-txt').textContent = '⏳ Traitement...';
+
+  const total = cart.reduce((s,i)=>s+i.price,0);
+
+  try {
+    // 1. Créer le PaymentIntent via le backend
+    const piRes = await fetch(`${BACKEND_URL}/api/create-payment-intent`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        amount: total,
+        email,
+        firstName: fname,
+        lastName: lname,
+        cart
+      })
+    });
+
+    if (!piRes.ok) throw new Error('Création PaymentIntent échouée');
+    
+    const { clientSecret, orderId } = await piRes.json();
+    
+    // 2. Confirmer le paiement côté client avec Stripe
+    const { paymentIntent, error } = await stripe.confirmCardPayment(clientSecret, {
+      payment_method: {
+        card: cardEl,
+        billing_details: {
+          name: fname + ' ' + lname,
+          email,
+          address: {
+            line1: document.getElementById('co-addr').value.trim() || '',
+            postal_code: document.getElementById('co-zip').value.trim() || '',
+            city: document.getElementById('co-city').value.trim() || '',
+            country: 'FR'
+          }
+        }
+      }
+    });
+
+    if (error) {
+      if (errEl) errEl.textContent = error.message;
+      btn.disabled = false;
+      document.getElementById('pay-btn-txt').textContent = '🔒 Payer';
+      return;
+    }
+
+    // 3. Confirmer au backend
+    const confRes = await fetch(`${BACKEND_URL}/api/confirm-payment`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        paymentIntentId: paymentIntent.id,
+        orderId
+      })
+    });
+
+    if (!confRes.ok) throw new Error('Confirmation échouée');
+    
+    const { success } = await confRes.json();
+    if (success) {
+      showPaymentSuccess(paymentIntent.id, total, orderId);
+    }
+
+  } catch(e) {
+    console.error('Payment error:', e);
+    if (errEl) errEl.textContent = '❌ Erreur paiement: ' + e.message;
+    showToast('❌ Paiement échoué: ' + e.message);
+    btn.disabled = false;
+    document.getElementById('pay-btn-txt').textContent = '🔒 Payer';
+  }
+}
+
+function showPaymentSuccess(pmId, total, orderId) {
+  cart = [];
+  updateCartN();
+  const page = document.getElementById('page-checkout');
+  page.innerHTML = `
+    <div style="min-height:80vh;display:flex;align-items:center;justify-content:center;padding:2rem">
+      <div style="text-align:center;max-width:520px">
+        <div style="font-size:4rem;margin-bottom:1.5rem">✅</div>
+        <h2 style="font-family:var(--fh);font-size:2rem;font-weight:900;margin-bottom:1rem;color:var(--sk1)">Commande confirmée !</h2>
+        <p style="color:var(--t2);line-height:1.8;margin-bottom:.8rem">
+          Merci pour ta commande de <strong style="color:var(--t1)">${total.toFixed(2).replace('.',',')} €</strong>.<br>
+          Tu recevras un email de confirmation dans quelques secondes.
+        </p>
+        <p style="color:var(--t3);font-size:.73rem;margin-bottom:2rem">
+          Ref: <code style="color:var(--sk1)">${orderId.slice(-8)}</code>
+        </p>
+        <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+          <button class="btn-tc" onclick="go('home')">← Retour à l'accueil</button>
+          <button class="btn-ghost" onclick="go('shop')">Continuer mes achats</button>
+        </div>
+      </div>
+    </div>`;
+}
+
+/* ======================================================
+   SIZE + TABS
+====================================================== */
+function pickSz(btn) {
+  document.querySelectorAll('.szbtn').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  selSz = btn.textContent.trim();
+}
+
+function switchTab(btn, id) {
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+  document.querySelectorAll('.tab-pane').forEach(t=>t.classList.remove('on'));
+  btn.classList.add('on');
+  document.getElementById('tp-'+id)?.classList.add('on');
+}
+
+/* ======================================================
+   MOBILE MENU
+====================================================== */
+function mobToggle() {
+  mobOpen = !mobOpen;
+  document.getElementById('mob').classList.toggle('open', mobOpen);
+  document.body.style.overflow = mobOpen ? 'hidden' : '';
+}
+document.addEventListener('click', e => {
+  if (mobOpen && !e.target.closest('#mob') && !e.target.closest('#bgr')) mobToggle();
+});
+
+/* ======================================================
+   TOAST
+====================================================== */
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(window._tt);
+  window._tt = setTimeout(() => el.classList.remove('show'), 3200);
+}
+
+/* ======================================================
+   WISHLIST MANAGEMENT
+====================================================== */
+let wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+
+function toggleWishlist(prodId) {
+  if (wishlist.includes(prodId)) {
+    wishlist = wishlist.filter(p=>p!==prodId);
+  } else {
+    wishlist.push(prodId);
+  }
+  localStorage.setItem('wishlist', JSON.stringify(wishlist));
+  updateWishlistUI();
+  showToast(wishlist.includes(prodId) ? '❤️ Ajouté aux favoris' : '💔 Retiré des favoris');
+  gtag('event', 'add_to_wishlist', { product_id: prodId });
+}
+
+function updateWishlistUI() {
+  document.querySelectorAll('.wish-icon').forEach(el=>{
+    const pid = el.dataset.pid;
+    el.classList.toggle('saved', wishlist.includes(parseInt(pid)));
+    el.textContent = wishlist.includes(parseInt(pid)) ? '❤️' : '🤍';
+  });
+}
+
+function viewWishlist() {
+  const items = PRODS.filter(p=>wishlist.includes(p.id));
+  if (!items.length) {
+    showToast('❤️ Wishlist vide');
+    return;
+  }
+  const wl = items.map(cardHTML).join('');
+  const modal = document.getElementById('wishlist-modal');
+  modal.querySelector('.modal-content').innerHTML = `
+    <button class="modal-close" onclick="this.closest('.modal').classList.remove('show')">✕</button>
+    <h2 style="font-family:var(--fh);margin-bottom:1.5rem">Mes favoris (${items.length})</h2>
+    <div class="pgrid">${wl}</div>
+  `;
+  modal.classList.add('show');
+}
+
+/* ======================================================
+   REFERRAL PROGRAM
+====================================================== */
+let referralCode = localStorage.getItem('referral-code') || 'TC' + Math.random().toString(36).slice(2,7).toUpperCase();
+localStorage.setItem('referral-code', referralCode);
+
+function copyReferralCode() {
+  const url = `${window.location.origin}?ref=${referralCode}`;
+  navigator.clipboard.writeText(url).then(()=>{
+    showToast('✓ Lien copié! Partage-le avec tes amis.');
+    gtag('event', 'share', { method: 'referral', id: referralCode });
+  });
+}
+
+function applyReferralDiscount(code) {
+  if (!code.startsWith('TC')) return;
+  referralDiscount = 10; // 10% de réduction
+  showToast('🎉 Code parrain appliqué! -10%');
+  renderCart();
+}
+
+let referralDiscount = 0;
+const params = new URLSearchParams(window.location.search);
+if (params.has('ref')) {
+  localStorage.setItem('referrer-code', params.get('ref'));
+  showToast('✓ Bienvenue! Code parrain détecté');
+}
+
+/* ======================================================
+   REVIEWS SYSTEM
+====================================================== */
+const MOCK_REVIEWS = [
+  {id:1, name:'Alexis M.', rating:5, text:'Qualité exceptionnelle, livrés en 2j, je recommande!', date:'2 semaines'},
+  {id:2, name:'Jordan L.', rating:4, text:'Très confortable, les couleurs sont vibrantes.', date:'1 mois'},
+  {id:3, name:'Sacha D.', rating:5, text:'Parfait pour mes passions! Univers SK tout le way 🌴', date:'1 semaine'},
+  {id:4, name:'Sam K.', rating:5, text:'Les designs sont fous, service client super réactif.', date:'3 semaines'},
+  {id:5, name:'Casey R.', rating:4, text:'Bonne qualité, tailles conformes, très heureux.', date:'1 mois'},
+];
+
+function displayReviews() {
+  const html = MOCK_REVIEWS.map(r=>`
+    <div class="review-card">
+      <div class="review-stars">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</div>
+      <div class="review-text">"${r.text}"</div>
+      <div class="review-author">– ${r.name}</div>
+      <div class="review-date">${r.date}</div>
+    </div>
+  `).join('');
+  const el = document.getElementById('reviews-container');
+  if (el) el.innerHTML = html;
+}
+
+function submitReview() {
+  const name = prompt('Ton nom:');
+  const text = prompt('Ton avis:');
+  const rating = prompt('Note (1-5):');
+  if (name && text && rating) {
+    showToast('✓ Merci pour ton avis!');
+    MOCK_REVIEWS.push({id:Date.now(), name, text, rating:parseInt(rating), date:'À l\'instant'});
+    gtag('event', 'post_review', {rating});
+  }
+}
+
+/* ======================================================
+   BUYER COUNTER ANIMATION
+====================================================== */
+let buyerCount = 325;
+function animateCounter() {
+  let count = 0;
+  const target = buyerCount;
+  const el = document.getElementById('buyer-count');
+  if (!el) return;
+  const step = Math.ceil(target / 50);
+  const interval = setInterval(()=>{
+    count += step;
+    if (count >= target) { count = target; clearInterval(interval); }
+    el.textContent = count;
+  }, 20);
+}
+
+/* ======================================================
+   PRODUCT CONFIGURATOR
+====================================================== */
+let configColor = '#ff1493';
+function setConfigColor(color) {
+  configColor = color;
+  document.documentElement.style.setProperty('--config-color', color);
+  document.querySelectorAll('.color-btn').forEach(b=>b.classList.toggle('on', b.style.backgroundColor===color));
+  gtag('event', 'customize_product', { color });
+}
+
+function addConfiguredProduct() {
+  if (!curProd) return;
+  const customColor = configColor;
+  const item = {...curProd, customColor, size:selSz, uid:Date.now()};
+  cart.push(item);
+  updateCartN();
+  showToast(`✓ Produit personnalisé ajouté!`);
+  go('cart');
+}
+
+/* ======================================================
+   STOCK ALERT
+====================================================== */
+let stockAlerts = JSON.parse(localStorage.getItem('stock-alerts')) || [];
+
+function subscribeStockAlert(prodId) {
+  const email = prompt('Ton email pour l\'alerte stock:');
+  if (!email || !email.includes('@')) {
+    showToast('❌ Email invalide');
+    return;
+  }
+  if (!stockAlerts.find(a=>a.prodId===prodId && a.email===email)) {
+    stockAlerts.push({prodId, email, date:new Date()});
+    localStorage.setItem('stock-alerts', JSON.stringify(stockAlerts));
+    showToast('✓ Tu seras notifié quand c\'est de retour!');
+    // Envoyer au backend pour SMS
+    fetch(`${BACKEND_URL}/api/stock-alert`, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({prodId, email})
+    }).catch(e=>console.log('Stock alert sent'));
+    gtag('event', 'stock_alert_signup', {product_id: prodId});
+  }
+}
+
+/* ======================================================
+   EMAIL & SMS SIGNUP
+====================================================== */
+function subscribeEmail() {
+  const em = prompt('Ton email:');
+  if (!em || !em.includes('@')) return;
+  fetch(`${BACKEND_URL}/api/subscribe-email`, {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({email: em})
+  }).then(r=>r.json()).then(d=>{
+    showToast('✓ Email enregistré! -5% en cours de route.');
+    applyReferralDiscount('TC_EMAIL');
+  }).catch(e=>showToast('✓ Email enregistré!'));
+  gtag('event', 'signup_email', {email: em});
+}
+
+function subscribeSMS() {
+  const phone = prompt('Ton numéro (ex: +33612345678):');
+  if (!phone) return;
+  fetch(`${BACKEND_URL}/api/subscribe-sms`, {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({phone})
+  }).then(()=>{
+    showToast('✓ SMS activé! Tu recevras les alertes stock.');
+  }).catch(e=>showToast('✓ Numéro enregistré!'));
+  gtag('event', 'signup_sms', {phone});
+}
+
+/* ======================================================
+   MODALS
+====================================================== */
+function openModal(id) {
+  document.getElementById(id).classList.add('show');
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove('show');
+}
+
+/* ======================================================
+   NEWSLETTER
+====================================================== */
+function subNL() {
+  const inp = document.getElementById('nl-em');
+  if (!inp.value || !inp.value.includes('@')) { showToast('❌ Email invalide'); return; }
+  inp.value = '';
+  showToast('🎉 Bienvenue ! Tu es sur la liste des deux univers.');
+}
+
+/* ======================================================
+   SCROLL REVEAL
+====================================================== */
+function initReveal() {
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: .1, rootMargin: '0px 0px -30px 0px' });
+  document.querySelectorAll('.rv:not(.in)').forEach(el => obs.observe(el));
+}
+
+/* ======================================================
+   NAVBAR SCROLL
+====================================================== */
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 60);
+});
+
+/* ======================================================
+   INIT
+====================================================== */
+document.addEventListener('DOMContentLoaded', () => {
+  initTheme();
+  document.getElementById('theme-toggle').addEventListener('click', toggleTheme);
+  initStripe();
+  renderHome();
+  displayReviews();
+  animateCounter();
+  updateWishlistUI();
+  initReveal();
+});
+</script>
+</body>
+</html>
